@@ -1,0 +1,105 @@
+
+@use '../../../styles/variables' as *;
+
+.header{
+    background-color: $color-primary;
+    width: 100%;
+    height: 90px;
+    display: flex;
+}
+
+.header-izq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: 20%;
+    font-size: 24px;
+    color: white;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    position: relative;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.header-izq::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    left: 15%;
+    width: 0;
+    height: 2px;
+    background-color: #72bba2;
+    transition: width 0.35s ease;
+}
+
+.header-izq:hover {
+    color: #72bba2;
+}
+
+.header-izq:hover::after {
+    width: 50%;
+}
+
+
+.header-der{
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: end;
+    padding-right: 30px;
+    gap: 30px;
+}
+
+.header-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+.caja-opcion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    width: 150px;
+    height: 48px;
+    box-sizing: border-box;
+    color: white;
+    background: linear-gradient(135deg, #3b816d, #286653);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    font-family: 'Franklin Gothic Medium', Arial, sans-serif;
+    font-size: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 10px rgba(40, 102, 83, 0.2);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+}
+
+.caja-opcion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #48977f, #327b65);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+.caja-opcion:hover::before {
+    opacity: 1;
+}
+
+.caja-opcion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(40, 102, 83, 0.3);
+}
+
+.caja-opcion:active {
+    transform: scale(0.97);
+}
