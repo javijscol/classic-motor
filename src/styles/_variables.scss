@@ -1,0 +1,48 @@
+
+// ESTAS SON VARIABLES DE ESTILOS GLOBALES
+
+// COLORES
+$color-primary: #171512;       // Verde carreras
+$color-secondary: #762E3C;     // Burdeos
+$color-leather: #6B382B;       // Cuero
+$color-background: #F5F1E8;    // Marfil
+$color-surface: #FFFFFF;       // Blanco
+$color-chrome: #B7B6AF;        // Cromado
+$color-text: #252724;          // Carbón
+$color-text-light: #77766F;    // Gris
+
+// TIPOGRAFÍAS
+$font-heading: Georgia, serif;
+$font-body: Arial, sans-serif;
+
+// TAMAÑOS DE TEXTO
+$text-xs: 0.75rem;
+$text-sm: 0.875rem;
+$text-base: 1rem;
+$text-lg: 1.25rem;
+$text-xl: 1.75rem;
+$text-2xl: 2.5rem;
+$text-3xl: 3.5rem;
+
+// ESPACIADOS
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$spacing-2xl: 5rem;
+
+// CONTENEDORES
+$container-width: 1200px;
+
+// BORDES
+$border-color: #DDD6C8;
+$border-radius: 4px;
+
+// SOMBRAS
+$shadow-card: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+// PUNTOS DE RUPTURA
+$breakpoint-mobile: 375px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1440px;
