@@ -1,0 +1,64 @@
+
+@use './variables' as *;
+
+@mixin centrar-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin repartir-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin contenedor {
+  width: 100%;
+  max-width: $ancho-contenedor;
+  margin: 0 auto;
+  padding: 0 $espacio-lg;
+  box-sizing: border-box;
+}
+
+@mixin boton-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $espacio-sm $espacio-lg;
+  border: none;
+  border-radius: $radio-borde;
+  font-family: $fuente-texto;
+  font-size: $texto-sm;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+@mixin tarjeta {
+  background-color: $color-superficie;
+  border: 1px solid $color-borde;
+  border-radius: $radio-borde;
+  box-shadow: $sombra-tarjeta;
+  overflow: hidden;
+}
+
+@mixin tablet {
+  @media (min-width: $ancho-tablet) {
+    @content;
+  }
+}
+
+@mixin escritorio {
+  @media (min-width: $ancho-escritorio) {
+    @content;
+  }
+}
+
+@mixin foco-visible {
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 4px;
+  }
+}

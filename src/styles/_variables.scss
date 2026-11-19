@@ -1,48 +1,46 @@
 
-// ESTAS SON VARIABLES DE ESTILOS GLOBALES
-
 // COLORES
-$color-primary: #171512;       // Verde carreras
-$color-secondary: #762E3C;     // Burdeos
-$color-leather: #6B382B;       // Cuero
-$color-background: #F5F1E8;    // Marfil
-$color-surface: #FFFFFF;       // Blanco
-$color-chrome: #B7B6AF;        // Cromado
-$color-text: #252724;          // Carbón
-$color-text-light: #77766F;    // Gris
 
-// TIPOGRAFÍAS
-$font-heading: Georgia, serif;
-$font-body: Arial, sans-serif;
+$color-principal: #171512;       // Verde carreras
+$color-secundario: #762E3C;      // Burdeos
+$color-cuero: #6B382B;           // Cuero
+$color-fondo: #F5F1E8;            // Marfil
+$color-superficie: #FFFFFF;       // Blanco
+$color-cromado: #B7B6AF;          // Cromado
+$color-texto: #252724;            // Carbón
+$color-texto-claro: #77766F;      // Gris
+$color-acento: #A18462;           // Dorado envejecido
 
-// TAMAÑOS DE TEXTO
-$text-xs: 0.75rem;
-$text-sm: 0.875rem;
-$text-base: 1rem;
-$text-lg: 1.25rem;
-$text-xl: 1.75rem;
-$text-2xl: 2.5rem;
-$text-3xl: 3.5rem;
+$fuente-titulos: Georgia, serif;
+$fuente-texto: Arial, sans-serif;
 
-// ESPACIADOS
-$spacing-xs: 0.5rem;
-$spacing-sm: 1rem;
-$spacing-md: 1.5rem;
-$spacing-lg: 2rem;
-$spacing-xl: 3rem;
-$spacing-2xl: 5rem;
+$texto-xs: 0.75rem;
+$texto-sm: 0.875rem;
+$texto-base: 1rem;
+$texto-lg: 1.25rem;
+$texto-xl: 1.5rem;
+$texto-2xl: 2rem;
+$texto-3xl: 2.5rem;
+$texto-4xl: 3.5rem;
 
-// CONTENEDORES
-$container-width: 1200px;
+$espacio-xs: 0.5rem;
+$espacio-sm: 1rem;
+$espacio-md: 1.5rem;
+$espacio-lg: 2rem;
+$espacio-xl: 3rem;
+$espacio-2xl: 4rem;
+$espacio-3xl: 5rem;
 
-// BORDES
-$border-color: #DDD6C8;
-$border-radius: 4px;
+$ancho-contenedor: 1200px;
+$relleno-contenedor: 8%;
 
-// SOMBRAS
-$shadow-card: 0 4px 15px rgba(0, 0, 0, 0.08);
+$color-borde: #DDD6C8;
+$radio-borde: 4px;
+$radio-borde-grande: 8px;
 
-// PUNTOS DE RUPTURA
-$breakpoint-mobile: 375px;
-$breakpoint-tablet: 768px;
-$breakpoint-desktop: 1440px;
+$sombra-tarjeta: 0 4px 15px rgba(23, 21, 18, 0.08);
+$sombra-tarjeta-hover: 0 8px 25px rgba(23, 21, 18, 0.15);
+
+$ancho-movil: 375px;
+$ancho-tablet: 768px;
+$ancho-escritorio: 1440px;

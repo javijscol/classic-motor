@@ -1,707 +1,226 @@
 
 @use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
 
-/* COLORES Y AJUSTES GENERALES */
+// ==========================================
+// INICIO
+// ==========================================
 
 .inicio {
-    width: 100%;
-    background-color: #F5F0EA;
-    overflow: hidden;
+  width: 100%;
+  overflow: hidden;
 }
 
-.numero-seccion {
-    color: #895D78;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.aparecer {
-    opacity: 0;
-    transform: translateY(45px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.aparecer.visible {
-    opacity: 1;
-    transform: translate(0, 0);
-}
-
-.desde-izquierda {
-    transform: translateX(-45px);
-}
-
-.desde-derecha {
-    transform: translateX(45px);
-}
-
-.imagen1{
-    margin-left: 14px;
-    margin-top: -14px;
-}
+// ==========================================
+// PORTADA
+// ==========================================
 
 .portada {
+  @include contenedor;
+
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-xl;
+  padding-top: $espacio-xl;
+  padding-bottom: $espacio-xl;
+
+  // Texto de portada
+  &-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $espacio-md;
+  }
+
+  &-etiqueta {
+    color: $color-acento;
+    font-size: $texto-xs;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  h1 {
+    margin: 0;
+    color: $color-texto;
+    font-family: $fuente-titulos;
+    font-size: $texto-3xl;
+    line-height: 1.15;
+
+    span {
+      display: block;
+      color: $color-secundario;
+      font-style: italic;
+    }
+  }
+
+  p {
+    color: $color-texto-claro;
+    font-family: $fuente-texto;
+    font-size: $texto-base;
+    line-height: 1.7;
+  }
+
+  // Botones
+  &-botones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $espacio-sm;
+    margin-top: $espacio-sm;
+  }
+
+  &-detalle {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 55px;
-    padding: 75px 8%;
-    min-height: 570px;
-    box-sizing: border-box;
+    gap: $espacio-sm;
+    margin-top: $espacio-lg;
+
+    color: $color-texto-claro;
+    font-size: $texto-xs;
+    letter-spacing: 1px;
+
+    span {
+      width: 30px;
+      height: 1px;
+      background-color: $color-acento;
+    }
+  }
+
+  // Fotografía
+  &-foto {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      border-radius: $radio-borde;
+    }
+  }
 }
 
-.portada-texto {
-    flex: 1 1 45%;
-    min-width: 0;
-    animation: aparecer-portada 1s ease forwards;
-}
-
-.portada-etiqueta {
-    color: #713747;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.portada-texto h1 {
-    color: #30213F;
-    font-family: Georgia, serif;
-    font-size: clamp(36px, 4vw, 54px);
-    line-height: 1.15;
-    margin: 25px 0;
-}
-
-.portada-texto h1 span {
-    display: block;
-    color: #713747;
-    font-style: italic;
-}
-
-.portada-texto p {
-    color: #625B63;
-    font-size: 17px;
-    line-height: 1.9;
-    max-width: 520px;
-    margin-bottom: 30px;
-}
-
-.portada-botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
+// ==========================================
+// BOTONES
+// ==========================================
 
 .boton-principal {
-    display: inline-block;
-    background: linear-gradient(135deg, #713747, #572638);
-    color: white;
-    padding: 16px 25px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+  @include boton-base;
 
-.boton-principal:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(87, 38, 56, 0.25);
+  background-color: $color-principal;
+  color: $color-superficie;
+
+  &:hover {
+    background-color: $color-secundario;
+  }
+
+  @include foco-visible;
 }
 
 .boton-secundario {
-    display: inline-block;
-    color: #30213F;
-    border: 1px solid #30213F;
-    padding: 15px 25px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
+  @include boton-base;
+
+  background-color: transparent;
+  color: $color-principal;
+  border: 1px solid $color-principal;
+
+  &:hover {
+    background-color: $color-principal;
+    color: $color-superficie;
+  }
+
+  @include foco-visible;
 }
 
-.boton-secundario:hover {
-    background-color: #30213F;
-    color: white;
-}
-
-.portada-detalle {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 45px;
-    color: #895D78;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.portada-detalle span {
-    width: 35px;
-    height: 1px;
-    background-color: #A18462;
-}
-
-
-/* FOTOGRAFÍA PRINCIPAL */
-
-.portada-foto {
-    flex: 1 1 55%;
-    min-width: 0;
-    height: 440px;
-    position: relative;
-    animation: aparecer-foto 1.2s ease forwards;
-}
-
-.portada-foto::before {
-    content: "";
-    position: absolute;
-    top: -15px;
-    right: -15px;
-    width: 100%;
-    height: 100%;
-    border: 1px solid #A18462;
-    border-radius: 5px;
-}
-
-.portada-foto img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 5px;
-}
+// ==========================================
+// DESCRIPCIÓN DE LA FOTOGRAFÍA
+// ==========================================
 
 .foto-descripcion {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background-color: rgba(48, 33, 63, 0.9);
-    color: white;
-    padding: 18px 22px;
-    border-left: 3px solid #A18462;
-}
+  position: absolute;
+  right: $espacio-md;
+  bottom: $espacio-md;
+  left: $espacio-md;
 
-.foto-descripcion span {
-    font-size: 11px;
-    letter-spacing: 3px;
-}
+  padding: $espacio-md;
+  background-color: rgba(23, 21, 18, 0.85);
+  color: $color-superficie;
 
-.foto-descripcion p {
-    margin: 7px 0 0;
-    font-family: Georgia, serif;
-    font-size: 17px;
-}
-
-
-/* PRESENTACIÓN */
-
-.presentacion {
-    display: flex;
-    align-items: center;
-    gap: 70px;
-    padding: 100px 12%;
-    background-color: white;
-}
-
-.presentacion-titulo,
-.presentacion-texto {
-    flex: 1;
-    min-width: 0;
-}
-
-.presentacion-titulo h2,
-.coches-texto h2,
-.recorrido-texto h2 {
-    color: #30213F;
-    font-family: Georgia, serif;
-    font-size: clamp(30px, 3vw, 40px);
-    line-height: 1.3;
-    margin-top: 20px;
-}
-
-.presentacion-texto p,
-.coches-texto p,
-.recorrido-texto p {
-    color: #625B63;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 20px;
-}
-
-.enlace-elegante {
-    display: inline-block;
-    margin-top: 10px;
-    color: #713747;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-decoration: none;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #A18462;
-    transition: color 0.3s ease, letter-spacing 0.3s ease;
-}
-
-.enlace-elegante:hover {
-    color: #895D78;
+  span {
+    color: $color-acento;
+    font-size: $texto-xs;
     letter-spacing: 2px;
+  }
+
+  p {
+    margin: $espacio-xs 0 0;
+    color: $color-superficie;
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+  }
 }
 
+// RESPONSIVE PARA LA TABLET
 
-/* TÍTULOS DE SECCIÓN */
-
-.titulo-seccion {
-    max-width: 700px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-.titulo-seccion h2 {
-    color: #30213F;
-    font-family: Georgia, serif;
-    font-size: clamp(30px, 3vw, 40px);
-    margin: 20px 0;
-}
-
-.titulo-seccion p {
-    color: #625B63;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-
-/* EXPERIENCIA */
-
-.experiencia {
-    padding: 100px 8%;
-}
-
-.lista-experiencias {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
-}
-
-.tarjeta-experiencia {
-    background-color: white;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(48, 33, 63, 0.07);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.tarjeta-experiencia:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(48, 33, 63, 0.13);
-}
-
-.tarjeta-foto {
-    height: 230px;
-    position: relative;
-    overflow: hidden;
-}
-
-.tarjeta-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-}
-
-.tarjeta-experiencia:hover .tarjeta-foto img {
-    transform: scale(1.08);
-}
-
-.numero-tarjeta {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    color: white;
-    background-color: #713747;
-    padding: 9px 13px;
-    font-size: 12px;
-}
-
-.tarjeta-texto {
-    padding: 28px;
-}
-
-.tarjeta-texto h3 {
-    color: #30213F;
-    font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 15px;
-}
-
-.tarjeta-texto p {
-    color: #625B63;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.tarjeta-texto a {
-    color: #713747;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.tarjeta-texto a:hover {
-    color: #895D78;
-}
-
-
-/* VEHÍCULOS */
-
-.coches {
-    display: flex;
+@media (min-width: $ancho-tablet) {
+  .portada {
+    flex-direction: row;
     align-items: center;
-    gap: 75px;
-    padding: 100px 10%;
-    background-color: white;
-}
+    gap: $espacio-xl;
+    padding-top: $espacio-2xl;
+    padding-bottom: $espacio-2xl;
 
-.coches-foto,
-.coches-texto {
-    flex: 1;
-    min-width: 0;
-}
-
-.coches-foto {
-    height: 420px;
-    position: relative;
-}
-
-.coches-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-.coches-texto .boton-principal {
-    margin-top: 10px;
-}
-
-
-/* RECORRIDO */
-
-.recorrido {
-    display: flex;
-    align-items: center;
-    gap: 75px;
-    padding: 100px 10%;
-}
-
-.recorrido-texto,
-.recorrido-foto {
-    flex: 1;
-    min-width: 0;
-}
-
-.recorrido-foto {
-    height: 390px;
-}
-
-.recorrido-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-
-/* GALERÍA */
-
-.galeria {
-    padding: 100px 8%;
-    background-color: white;
-}
-
-.fotos-galeria {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.foto-galeria {
-    height: 280px;
-    overflow: hidden;
-    border-radius: 4px;
-}
-
-.foto-galeria img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-}
-
-.foto-galeria:hover img {
-    transform: scale(1.08);
-}
-
-
-/* INVITACIÓN FINAL */
-
-.invitacion {
-    position: relative;
-    padding: 110px 8%;
-    text-align: center;
-    background: linear-gradient(135deg, #30213F, #49283D);
-    overflow: hidden;
-}
-
-.invitacion::before,
-.invitacion::after {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 1px solid rgba(193, 165, 126, 0.2);
-    border-radius: 50%;
-}
-
-.invitacion::before {
-    top: -180px;
-    left: -100px;
-}
-
-.invitacion::after {
-    bottom: -180px;
-    right: -100px;
-}
-
-.invitacion-contenido {
-    position: relative;
-    z-index: 1;
-    max-width: 750px;
-    margin: 0 auto;
-}
-
-.invitacion-contenido span {
-    color: #C5A77F;
-    font-size: 12px;
-    letter-spacing: 4px;
-}
-
-.invitacion-contenido h2 {
-    color: #F5F0EA;
-    font-family: Georgia, serif;
-    font-size: clamp(32px, 4vw, 46px);
-    margin: 25px 0;
-}
-
-.invitacion-contenido p {
-    color: #E1D9E2;
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 30px;
-}
-
-.boton-invitacion {
-    display: inline-block;
-    padding: 17px 30px;
-    background-color: #713747;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-}
-
-.boton-invitacion:hover {
-    background-color: #895D78;
-    transform: translateY(-4px);
-}
-
-
-/* ANIMACIONES DE LA PORTADA */
-
-@keyframes aparecer-portada {
-    from {
-        opacity: 0;
-        transform: translateX(-35px);
+    &-texto {
+      flex: 1;
     }
 
-    to {
-        opacity: 1;
-        transform: translateX(0);
+    &-foto {
+      flex: 1;
+      min-height: 400px;
+
+      img {
+        min-height: 400px;
+      }
     }
+
+    h1 {
+      font-size: $texto-4xl;
+    }
+
+    &-botones {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
 }
 
-@keyframes aparecer-foto {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
+// RESPONSIVE PARA EL MOVIL
+
+@media (min-width: $ancho-escritorio) {
+  .portada {
+    gap: $espacio-3xl;
+    padding-top: $espacio-3xl;
+    padding-bottom: $espacio-3xl;
+
+    &-foto {
+      min-height: 520px;
+
+      img {
+        min-height: 520px;
+      }
     }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-
-/* TABLET */
-
-@media (max-width: 1024px) {
-
-    .portada {
-        padding: 60px 6%;
-        gap: 35px;
-    }
-
-    .portada-foto {
-        height: 360px;
-    }
-
-    .presentacion,
-    .coches,
-    .recorrido {
-        padding: 75px 7%;
-        gap: 40px;
-    }
-
-    .lista-experiencias {
-        gap: 18px;
-    }
-
-    .tarjeta-texto {
-        padding: 20px;
-    }
-
-}
-
-
-/* MÓVIL Y TABLET PEQUEÑA */
-
-@media (max-width: 768px) {
-
-    .portada,
-    .presentacion,
-    .coches,
-    .recorrido {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 65px 6%;
-        gap: 35px;
-    }
-
-    .portada-foto {
-        height: 330px;
-    }
-
-    .portada-texto h1 {
-        font-size: 38px;
-    }
-
-    .presentacion-titulo h2,
-    .coches-texto h2,
-    .recorrido-texto h2 {
-        font-size: 32px;
-    }
-
-    .lista-experiencias {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .tarjeta-foto {
-        height: 270px;
-    }
-
-    .coches-foto,
-    .recorrido-foto {
-        height: 320px;
-    }
-
-    .experiencia,
-    .galeria {
-        padding: 75px 6%;
-    }
-
-    .fotos-galeria {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .foto-galeria {
-        height: 280px;
-    }
-
-    .invitacion {
-        padding: 85px 6%;
-    }
-
-}
-
-
-/* MÓVILES PEQUEÑOS */
-
-@media (max-width: 400px) {
-
-    .portada {
-        padding: 50px 5%;
-    }
-
-    .portada-texto h1 {
-        font-size: 32px;
-    }
-
-    .portada-etiqueta {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .portada-botones {
-        flex-direction: column;
-    }
-
-    .portada-botones a {
-        text-align: center;
-    }
-
-    .portada-foto {
-        height: 250px;
-    }
-
-    .foto-descripcion {
-        left: 10px;
-        bottom: 10px;
-        padding: 12px;
-    }
-
-    .titulo-seccion h2 {
-        font-size: 29px;
-    }
-
-}
-
-
-/* ACCESIBILIDAD Y MOVIMIENTO REDUCIDO */
-
-a:focus-visible {
-    outline: 3px solid #A18462;
-    outline-offset: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .aparecer,
-    .portada-texto,
-    .portada-foto,
-    .tarjeta-experiencia,
-    .foto-galeria img {
-        opacity: 1;
-        transform: none;
-        animation: none;
-        transition: none;
-    }
-
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

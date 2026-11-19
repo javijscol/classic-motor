@@ -1,134 +1,103 @@
 
 @use '../../../styles/variables' as *;
 
-.header{
-    background-color: $color-primary;
-    width: 100%;
-    height: 90px;
-    display: flex;
-}
+.cabecera {
+  width: 100%;
+  padding: $espacio-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $espacio-md;
+  background-color: $color-principal;
 
-.header-izq {
+  &__identidad {
     display: flex;
     align-items: center;
+    gap: $espacio-sm;
+  }
+
+  &__logotipo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+  }
+
+  &__marca {
+    color: $color-fondo;
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    text-decoration: none;
+  }
+
+  &__navegacion {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    height: auto;
-    width: 20%;
-    font-size: 24px;
-    color: white;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    position: relative;
-    transition: color 0.3s ease;
-    cursor: pointer;
+    gap: $espacio-sm;
+  }
+
+  &__enlace {
+    padding: $espacio-xs $espacio-sm;
+    color: $color-fondo;
+    background-color: $color-secundario;
+    border: 1px solid $color-acento;
+    border-radius: $radio-borde;
+    font-size: $texto-sm;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      color: $color-principal;
+      background-color: $color-acento;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-superficie;
+      outline-offset: 3px;
+    }
+  }
 }
 
-.header-izq::after {
-    content: "";
-    position: absolute;
-    bottom: 20px;
-    left: 11%;
-    width: 0;
-    height: 2px;
-    background-color: #A18462;
-    transition: width 0.35s ease;
-}
+// TABLET: 768 PX
 
-.header-izq:hover {
-    color: #A18462;
-}
-
-.header-izq:hover::after {
-    width: 50%;
-}
-
-.icono{
-    margin-right: 10px;
-}
-
-.header-der{
-    width: 80%;
-    display: flex;
+@media (min-width: $ancho-tablet) {
+  .cabecera {
     flex-direction: row;
-    align-items: center;
-    justify-content: end;
-    padding-right: 30px;
-    gap: 30px;
-}
-
-.header-nav {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-}
-
-.caja-opcion {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
-    width: 140px;
-    height: 48px;
-    box-sizing: border-box;
 
-    color: white;
-    background: linear-gradient(135deg, #292622, #1c1a17);
-
-    border: 1px solid rgba(161, 132, 98, 0.3);
-    border-radius: 10px;
-
-    font-family: 'Franklin Gothic Medium', Arial, sans-serif;
-    font-size: 16px;
-
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    cursor: pointer;
-
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-        
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    &__navegacion {
+      gap: $espacio-xs;
+    }
+  }
 }
 
-.caja-opcion::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+// ESCRITORIO: 1440 PX
 
-    background: linear-gradient(
-        135deg,
-        rgba(161, 132, 98, 0.2),
-        rgba(161, 132, 98, 0.05)
-    );
+@media (min-width: $ancho-escritorio) {
+  .cabecera {
+    padding: $espacio-md $espacio-xl;
 
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    z-index: -1;
+    &__logotipo {
+      width: 48px;
+      height: 48px;
+    }
+
+    &__enlace {
+      padding: $espacio-sm;
+    }
+  }
 }
 
-.caja-opcion:hover {
-    color: #A18462;
-    border-color: #A18462;
-    transform: translateY(-3px);
+// MÓVIL: 375 PX
 
-    box-shadow:
-        0 7px 18px rgba(0, 0, 0, 0.3),
-        0 0 10px rgba(161, 132, 98, 0.12);
+@media (min-width: $ancho-movil) {
+  .cabecera {
+    padding: $espacio-md;
+  }
 }
 
-.caja-opcion:hover::before {
-    opacity: 1;
-}
-
-.caja-opcion:active {
-    transform: translateY(-1px) scale(0.97);
-}
-
-.caja-opcion:focus-visible {
-    outline: 2px solid #A18462;
-    outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .cabecera__enlace {
+    transition: none;
+  }
 }
