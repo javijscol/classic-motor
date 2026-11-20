@@ -17,15 +17,15 @@ export const routes: Routes = [
         component: Vehiculos
     },
     {
-        path: 'itinerarios',
+        path: 'itinerario',
         component: Itinerarios
     },
     {
-        path: 'Registro',
+        path: 'inscripcion',
         component: Registro
     },
     {
-        path: 'guia-de-estilos',
+        path: 'guia-estilo',
         component: GuiaDeEstilos
     },
     {

@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "marca": "Jaguar",
+        "modelo": "E-Type Series 1",
+        "anio": 1964,
+        "categoria": "Gran Turismo",
+        "potencia": "265 CV",
+        "imagen": "",
+        "alt": "Jaguar E-Type Series 1 de 1964",
+        "destacado": true,
+        "historial": "Participante habitual en pruebas de regularidad europeas durante los 70. Restauracion integral respetando especificaciones de fábrica."
+    },
+    {
+        "id": 2,
+        "marca": "Porsche",
+        "modelo": "911 Carrera RS 2.7",
+        "anio": 1973,
+        "categoria": "Deportivo",
+        "potencia": "210 CV",
+        "imagen": "",
+        "alt": "Porsche 911 Carrera RS 2.7 de 1973",
+        "destacado": true,
+        "historial": "Homologacion especial de competicion"
+    },
+    {
+        "id": 3,
+        "marca": "Alfa Romeo",
+        "modelo": "Giulia Sprint GTA",
+        "anio": 1967,
+        "categoria": "Turismo Clásico",
+        "potencia": "115 CV",
+        "imagen": "",
+        "alt": "Alfa Romeo Giulia GTA de 1967",
+        "destacado": true,
+        "historial": "Carroceria aligerada de aluminio."
+    },
+    {
+        "id": 4,
+        "marca": "Aston Martin",
+        "modelo": "DB5",
+        "anio": 1965,
+        "categoria": "Gran Turismo",
+        "potencia": "282 CV",
+        "imagen": "",
+        "alt": "Aston Martin DB5 de 1965",
+        "destacado": true,
+        "historial": "Un solo propietario durante cuatro decadas."
+    }
+]

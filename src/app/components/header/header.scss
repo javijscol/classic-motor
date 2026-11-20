@@ -1,103 +1,176 @@
-
 @use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
 
 .cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   width: 100%;
-  padding: $espacio-md;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $espacio-md;
   background-color: $color-principal;
+  border-bottom: 2px solid $color-acento;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  padding: $espacio-sm;
 
-  &__identidad {
+  &__caja {
+    @include contenedor;
+    padding: 0;
     display: flex;
-    align-items: center;
-    gap: $espacio-sm;
-  }
-
-  &__logotipo {
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-  }
-
-  &__marca {
-    color: $color-fondo;
-    font-family: $fuente-titulos;
-    font-size: $texto-lg;
-    text-decoration: none;
-  }
-
-  &__navegacion {
-    display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: $espacio-sm;
   }
 
-  &__enlace {
-    padding: $espacio-xs $espacio-sm;
-    color: $color-fondo;
-    background-color: $color-secundario;
-    border: 1px solid $color-acento;
-    border-radius: $radio-borde;
-    font-size: $texto-sm;
+  &__marca {
+    display: flex;
+    align-items: center;
+    gap: $espacio-sm;
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    transition: opacity 0.25s ease;
+    @include foco-visible;
 
     &:hover {
-      color: $color-principal;
+      opacity: 0.9;
+    }
+  }
+
+  &__logo {
+    width: 65px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__textos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__titulo {
+    font-family: $fuente-titulos;
+    font-size: $texto-base;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: $color-fondo;
+    line-height: 1.1;
+  }
+
+  &__subtitulo {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: $color-acento;
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $espacio-xs;
+  }
+
+  &__enlace {
+    position: relative;
+    padding: $espacio-xs $espacio-sm;
+    color: $color-fondo;
+    font-size: $texto-sm;
+    letter-spacing: 0.5px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+    @include foco-visible;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
       background-color: $color-acento;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
     }
 
-    &:focus-visible {
-      outline: 3px solid $color-superficie;
-      outline-offset: 3px;
-    }
-  }
-}
-
-// TABLET: 768 PX
-
-@media (min-width: $ancho-tablet) {
-  .cabecera {
-    flex-direction: row;
-    justify-content: space-between;
-
-    &__navegacion {
-      gap: $espacio-xs;
-    }
-  }
-}
-
-// ESCRITORIO: 1440 PX
-
-@media (min-width: $ancho-escritorio) {
-  .cabecera {
-    padding: $espacio-md $espacio-xl;
-
-    &__logotipo {
-      width: 48px;
-      height: 48px;
+    &:hover {
+      color: $color-acento;
     }
 
-    &__enlace {
-      padding: $espacio-sm;
+    &:hover::after {
+      transform: scaleX(1);
+    }
+
+    &--activo {
+      color: $color-acento;
+      font-weight: bold;
+    }
+
+    &--activo::after {
+      transform: scaleX(1);
+    }
+
+    &--boton {
+      background-color: $color-secundario;
+      border: 1px solid $color-acento;
+      border-radius: $radio-borde;
+      padding: $espacio-xs $espacio-md;
+      font-weight: bold;
+    }
+
+    &--boton::after {
+      display: none;
+    }
+
+    &--boton:hover {
+      background-color: $color-acento;
+      color: $color-principal;
     }
   }
 }
 
 // MÓVIL: 375 PX
-
 @media (min-width: $ancho-movil) {
   .cabecera {
-    padding: $espacio-md;
+    padding: $espacio-sm $espacio-md;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+// TABLET: 768 PX
+@media (min-width: $ancho-tablet) {
+  .cabecera__caja {
+    justify-content: space-between;
+  }
+
+  .cabecera__logo {
+    width: 80px;
+  }
+
+  .cabecera__titulo {
+    font-size: $texto-lg;
+  }
+
+  .cabecera__menu {
+    gap: $espacio-sm;
+  }
+}
+
+// ESCRITORIO: 1440 PX
+@media (min-width: $ancho-escritorio) {
+  .cabecera {
+    padding: $espacio-md $espacio-xl;
+  }
+
+  .cabecera__logo {
+    width: 95px;
+  }
+
+  .cabecera__titulo {
+    font-size: $texto-xl;
+  }
+
   .cabecera__enlace {
-    transition: none;
+    font-size: $texto-base;
+    padding: $espacio-xs $espacio-md;
   }
 }

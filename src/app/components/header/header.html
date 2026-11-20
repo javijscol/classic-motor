@@ -1,40 +1,51 @@
 
 <header class="cabecera">
-
-  <div class="cabecera__identidad">
-    <img
+  <div class="cabecera__caja">
+    <a routerLink="/" class="cabecera__marca" aria-label="Ir al inicio">
+      <img 
       src="/imagenes/coche-logo.png"
-      alt="Logotipo de Classic Motor"
-      class="cabecera__logotipo"
-    >
-
-    <a routerLink="/" class="cabecera__marca">
-      RALLY | CLASSIC MOTORS
+      alt="Logotipo de I Rally y Concentracion Historica de Classic Motor"
+      class="cabecera__logo"   
+      >
+      <div class="cabecera__textos">
+        <span class="cabecera__titulo">CLASSIC MOTOR</span>
+        <span class="cabecera__subtitulo">| Rally Historico</span>
+      </div>
     </a>
-  </div>
+    
+      <nav class="cabecera__menu" aria-label="Navegacion principal">
+        <a 
+          routerLink="/"
+          routerLinkActive="cabecera__enlace--activo"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="cabecera__enlace"
+        >
+          Inicio
+        </a>
 
-  <nav class="cabecera__navegacion" aria-label="Navegación principal">
+        <a
+          routerLink="/vehiculos"
+          routerLinkActive="cabecera__enlace--activo"
+          class="cabecera__enlace"
+        >
+          Vehiculos
+        </a>
 
-    <a routerLink="/" class="cabecera__enlace">
-      Inicio
-    </a>
+        <a
+          routerLink="/itinerario"
+          routerLinkActive="cabecera__enlace--activo"
+          class="cabecera__enlace"
+        >
+          Inscripción
+        </a>
 
-    <a routerLink="/vehiculos" class="cabecera__enlace">
-      Vehículos
-    </a>
-
-    <a routerLink="/itinerario" class="cabecera__enlace">
-      Itinerario
-    </a>
-
-    <a routerLink="/inscripcion" class="cabecera__enlace">
-      Inscripción
-    </a>
-
-    <a routerLink="/guia-estilo" class="cabecera__enlace">
-      Guía de estilo
-    </a>
-
-  </nav>
-
+        <a
+          routerLink="/guia-estilo"
+          routerLinkActive="cabecera__enlace--activo"
+          class="cabecera__enlace"
+        >
+          Guía de estilo
+        </a>
+      </nav>
+    </div>
 </header>
