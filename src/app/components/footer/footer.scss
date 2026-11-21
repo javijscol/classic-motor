@@ -1,0 +1,105 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+    .pie {
+    background-color: $color-principal;
+    color: $color-fondo;
+    border-top: 3px solid $color-acento;
+    margin-top: auto;
+
+    &__caja {
+        @include contenedor;
+        padding-top: $espacio-2xl;
+        padding-bottom: $espacio-2xl;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $espacio-xl;
+    }
+
+    &__columna {
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-sm;
+    }
+
+    &__marca {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        @include foco-visible;
+    }
+
+    &__titulo {
+        font-family: $fuente-titulos;
+        font-size: $texto-xl;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: $color-fondo;
+    }
+
+    &__subtitulo {
+        font-size: $texto-xs;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: $color-acento;
+    }
+
+    &__descripcion {
+        font-size: $texto-sm;
+        color: $color-superficie;
+        line-height: 1.6;
+    }
+
+    &__encabezado {
+        font-size: $texto-sm;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: $color-acento;
+        padding-bottom: $espacio-xs;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    &__lista {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-xs;
+        font-size: $texto-sm;
+    }
+
+    &__enlace {
+        color: $color-fondo;
+        cursor: pointer;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+        @include foco-visible;
+
+        &:hover {
+        color: $color-acento;
+        padding-left: 4px;
+        }
+    }
+
+    &__dato {
+        color: $color-superficie;
+    }
+    }
+
+// TABLET (768px)
+
+    @media (min-width: $ancho-tablet) {
+    .pie__caja {
+        grid-template-columns: repeat(3, 1fr);
+        gap: $espacio-xl;
+    }
+    }
+
+// ESCRITORIO (1440px)
+
+    @media (min-width: $ancho-escritorio) {
+    .pie__caja {
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+        gap: $espacio-2xl;
+    }
+    }

@@ -1,7 +1,7 @@
 <!-- BANNER PRINCIPAL DEL EVENTO -->
 <section class="portada">
     <div class="portada__caja">
-        <span class="portada__etiqueta">Edicion Inaugural · Noviembre 2026</span>
+        <span class="portada__etiqueta">Edicion Inaugural · Diciembre 2026</span>
         <h1 class="portada__titulo">Rally &amp; Concentracion historica Classic Motor</h1>
         <p class="portada__descripcion">
             Una jornada dedicada la elegancia mecanica, la precision de las pruebas de regularidad
@@ -39,34 +39,41 @@
 
 <section class="encuentro">
     <div class="encuentro__caja">
-        <div class="encuetnro__info">
-            <h2 class="encuentro__titulo">Localizacion y Punto de Encuentro</h2>
+        <div class="encuentro__info">
+            <span class="encuentro__etiqueta">Apertura del Encuentro e Inicio del Recorrido</span>
+            <h2 class="encuentro__titulo">Localización y Punto de Encuentro</h2>
             <p class="encuentro__texto">
-                El parque cerrado y las verificaciones tecnicas tendran lugar en el recinto historico
-                antes de dar la salida oficial al primer tramo cronometrado
+                Todos los vehículos participantes se reunirán por la mañana en el recinto histórico 
+                para la exposición al público y la revisión previa antes de tomar la salida oficial.
             </p>
+
             <ul class="encuentro__lista">
                 <li class="encuentro__dato">
-                    <strong>Ubicacion:</strong> Paseo del Prado / Plaza de Cibeles, Madrid
+                    <span class="encuentro__clave">Ubicación</span>
+                    <span class="encuentro__valor"> C. de Vital Aza, 65, Cdad. Lineal, 28017 Madrid</span>
                 </li>
                 <li class="encuentro__dato">
-                    <strong>Apertura Parque Cerrado:</strong> 08:30 h
+                    <span class="encuentro__clave">Apertura del Encuentro</span>
+                    <span class="encuentro__valor">08:30 h</span>
                 </li>
                 <li class="encuentro__dato">
-                    <strong>Salida Primer Participante:</strong> 10:00 h
+                    <span class="encuentro__clave">Inicio del recorrido</span>
+                    <span class="encuentro__valor">10:00 h</span>
                 </li>
             </ul>
 
-            <a routerLink="/itinerario" class="encuentro__boton">Consultar programa completo</a>
+            <a routerLink="/itinerario" class="encuentro__boton">
+                Consultar programa completo
+            </a>
         </div>
 
-        <div class="encuentro__mapa--caja">
-            <iframe 
+        <div class="encuentro__mapa-caja">
+        <iframe
             class="encuentro__mapa"
             title="Mapa interactivo del punto de encuentro en Madrid"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6980%2C40.4140%2C-3.6880%2C40.4220&amp;layer=mapnik&amp;marker=40.4189%2C-3.6931" 
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6980%2C40.4140%2C-3.6880%2C40.4220&amp;layer=mapnik&amp;marker=40.4189%2C-3.6931"
             loading="lazy"
-        ></iframe>
+            ></iframe>
         </div>
     </div>
 </section>
