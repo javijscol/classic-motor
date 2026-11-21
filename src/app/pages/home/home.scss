@@ -2,225 +2,270 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-// ==========================================
-// INICIO
-// ==========================================
+// PORTADA BANNER PRINCIPAL
 
-.inicio {
-  width: 100%;
-  overflow: hidden;
-}
-
-// ==========================================
-// PORTADA
-// ==========================================
-
-.portada {
-  @include contenedor;
-
-  display: flex;
-  flex-direction: column;
-  gap: $espacio-xl;
-  padding-top: $espacio-xl;
-  padding-bottom: $espacio-xl;
-
-  // Texto de portada
-  &-texto {
+.portada{
+  background: linear-gradient(rgba(23, 21, 18, 0.85), rgba(23, 21, 18, 0.92)),
+  url('/imagenes/banner-rally.jpg') center/cover no-repeat;
+  background-color: $color-principal;
+  color: $color-fondo;
+  padding: $espacio-2xl $espacio-md;
+  border-bottom: 3px solid $color-acento;
+  text-align: center;
+  
+  &__caja{
+    @include contenedor;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
     gap: $espacio-md;
   }
-
-  &-etiqueta {
+  
+  &__etiqueta{
+    padding: 0.25rem $espacio-sm;
+    border: 1px solid $color-acento;
     color: $color-acento;
     font-size: $texto-xs;
-    font-weight: bold;
+    text-transform: uppercase;
     letter-spacing: 2px;
+    border-radius: $radio-borde;
   }
-
-  h1 {
-    margin: 0;
-    color: $color-texto;
-    font-family: $fuente-titulos;
-    font-size: $texto-3xl;
-    line-height: 1.15;
-
-    span {
-      display: block;
-      color: $color-secundario;
-      font-style: italic;
+  
+  &__etiqueta {
+    padding: 0.25rem $espacio-sm;
+    border: 1px solid $color-acento;
+    color: $color-acento;
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: $radio-borde;
+  }
+  
+  &__titulo {
+    font-size: $texto-2xl;
+    max-width: 820px;
+    color: $color-fondo;
+  }
+  
+  &__descripcion {
+    font-size: $texto-base;
+    color: $color-cromado;
+    max-width: 650px;
+  }
+  
+  &__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    width: 100%;
+    max-width: 420px;
+    margin-top: $espacio-xs;
+  }
+  
+  
+  &__boton {
+    @include boton-base;
+    @include foco-visible;
+    
+    &--principal {
+      background-color: $color-secundario;
+      color: $color-fondo;
+      border: 1px solid $color-acento;
+      
+      &:hover {
+        background-color: $color-acento;
+        color: $color-principal;
+      }
+    }
+    
+    &--secundario {
+      background-color: transparent;
+      color: $color-fondo;
+      border: 1px solid $color-cromado;
+      
+      &:hover {
+        border-color: $color-acento;
+        color: $color-acento;
+      }
     }
   }
+}
 
-  p {
-    color: $color-texto-claro;
-    font-family: $fuente-texto;
-    font-size: $texto-base;
-    line-height: 1.7;
+// VEHICULOS DESTACADOS
+
+.destacados {
+  padding: $espacio-2xl $espacio-md;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xl;
   }
 
-  // Botones
-  &-botones {
+  &__cabecera {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+  }
+
+  &__titulo {
+    font-size: $texto-xl;
+    color: $color-principal;
+  }
+
+  &__subtitulo {
+    color: $color-texto-claro;
+    font-size: $texto-sm;
+  }
+
+  &__rejilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-lg;
+  }
+
+  &__pie {
+    text-align: center;
+  }
+
+  &__enlace {
+    display: inline-block;
+    font-weight: bold;
+    color: $color-secundario;
+    border-bottom: 2px solid $color-acento;
+    padding-bottom: 0.25rem;
+    @include foco-visible;
+    &:hover {
+      color: $color-principal;
+    }
+  }
+}
+
+// LOCALIZACION
+
+.encuentro {
+  background-color: $color-superficie;
+  border-top: 1px solid $color-borde;
+  padding: $espacio-2xl $espacio-md;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-xl;
+    align-items: center;
+  }
+
+  &__info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: $espacio-sm;
-    margin-top: $espacio-sm;
+    gap: $espacio-md;
   }
 
-  &-detalle {
+  &__titulo {
+    font-size: $texto-xl;
+    color: $color-principal;
+  }
+
+  &__texto {
+    color: $color-texto;
+    font-size: $texto-base;
+  }
+
+  &__lista {
+    list-style: none;
     display: flex;
-    align-items: center;
-    gap: $espacio-sm;
-    margin-top: $espacio-lg;
-
-    color: $color-texto-claro;
-    font-size: $texto-xs;
-    letter-spacing: 1px;
-
-    span {
-      width: 30px;
-      height: 1px;
-      background-color: $color-acento;
-    }
+    flex-direction: column;
+    gap: $espacio-xs;
+    padding-left: $espacio-sm;
+    border-left: 3px solid $color-secundario;
   }
 
-  // Fotografía
-  &-foto {
-    position: relative;
-    width: 100%;
-    min-height: 280px;
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      object-fit: cover;
-      border-radius: $radio-borde;
-    }
-  }
-}
-
-// ==========================================
-// BOTONES
-// ==========================================
-
-.boton-principal {
-  @include boton-base;
-
-  background-color: $color-principal;
-  color: $color-superficie;
-
-  &:hover {
-    background-color: $color-secundario;
+  &__dato {
+    font-size: $texto-sm;
+    color: $color-texto;
   }
 
-  @include foco-visible;
-}
-
-.boton-secundario {
-  @include boton-base;
-
-  background-color: transparent;
-  color: $color-principal;
-  border: 1px solid $color-principal;
-
-  &:hover {
+  &__boton {
+    @include boton-base;
     background-color: $color-principal;
-    color: $color-superficie;
+    color: $color-fondo;
+    border: 1px solid $color-acento;
+    @include foco-visible;
+
+    &:hover {
+      background-color: $color-cuero;
+    }
   }
 
-  @include foco-visible;
-}
-
-// ==========================================
-// DESCRIPCIÓN DE LA FOTOGRAFÍA
-// ==========================================
-
-.foto-descripcion {
-  position: absolute;
-  right: $espacio-md;
-  bottom: $espacio-md;
-  left: $espacio-md;
-
-  padding: $espacio-md;
-  background-color: rgba(23, 21, 18, 0.85);
-  color: $color-superficie;
-
-  span {
-    color: $color-acento;
-    font-size: $texto-xs;
-    letter-spacing: 2px;
+  &__mapa-caja {
+    border: 2px solid $color-borde;
+    border-radius: $radio-borde-grande;
+    overflow: hidden;
+    box-shadow: $sombra-tarjeta;
+    height: 300px;
   }
 
-  p {
-    margin: $espacio-xs 0 0;
-    color: $color-superficie;
-    font-family: $fuente-titulos;
-    font-size: $texto-lg;
+  &__mapa {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 }
 
-// RESPONSIVE PARA LA TABLET
 
-@media (min-width: $ancho-tablet) {
-  .portada {
+// RESPONSIVE MOVIL: 375 PX
+
+@media (min-width: $ancho-movil){
+  .portada{
+    padding: $espacio-2xl $espacio-md;
+  }
+}
+
+// RESPONSIVE TABLET: 768PX 
+
+@media (min-width: $ancho-tablet){
+  .portada-titulo{
+    font-size: $texto-3xl;
+  }
+
+  .portada__acciones{
     flex-direction: row;
-    align-items: center;
-    gap: $espacio-xl;
-    padding-top: $espacio-2xl;
-    padding-bottom: $espacio-2xl;
+    justify-content: center;
+    max-width: none;
+  }
 
-    &-texto {
-      flex: 1;
-    }
+  .destacados__rejilla{
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    &-foto {
-      flex: 1;
-      min-height: 400px;
-
-      img {
-        min-height: 400px;
-      }
-    }
-
-    h1 {
-      font-size: $texto-4xl;
-    }
-
-    &-botones {
-      flex-direction: row;
-      flex-wrap: wrap;
-    }
+  .encuentro__caja{
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-// RESPONSIVE PARA EL MOVIL
+// RESPONSIVE ESCRITORIO: 1440 PX
 
-@media (min-width: $ancho-escritorio) {
+@media (min-width: $ancho-escritorio){
   .portada {
-    gap: $espacio-3xl;
-    padding-top: $espacio-3xl;
-    padding-bottom: $espacio-3xl;
-
-    &-foto {
-      min-height: 520px;
-
-      img {
-        min-height: 520px;
-      }
-    }
+    padding: $espacio-3xl $espacio-xl;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .portada__titulo{
+    font-size: $texto-4xl;
+  }
+
+  .destacados__rejilla{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .encuentro__mapa-caja{
+    height: 380px;
   }
 }

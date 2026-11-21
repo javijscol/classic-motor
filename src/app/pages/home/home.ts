@@ -1,48 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AfterViewInit, OnDestroy } from '@angular/core';
+import { VehiculosService } from '../../services/vehiculos';
+import { VehicleCard } from '../../components/vehicle-card/vehicle-card';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, VehicleCard],
   standalone: true,
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home implements AfterViewInit, OnDestroy {
 
-  private observador?: IntersectionObserver;
-
-  ngAfterViewInit(): void {
-
-    const elementos = document.querySelectorAll('.aparecer');
-
-    this.observador = new IntersectionObserver((entradas) => {
-
-      entradas.forEach((entrada) => {
-
-        if (entrada.isIntersecting) {
-
-          entrada.target.classList.add('visible');
-
-          this.observador?.unobserve(entrada.target);
-
-        }
-
-      });
-
-    }, {
-      threshold: 0.15
-    });
-
-    elementos.forEach((elemento) => {
-      this.observador?.observe(elemento);
-    });
-
-  }
-
-  ngOnDestroy(): void {
-    this.observador?.disconnect();
-  }
-
+export class Home {
+  protected vehiculosService = inject(VehiculosService);
 }

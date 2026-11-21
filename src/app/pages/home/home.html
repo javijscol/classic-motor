@@ -1,55 +1,72 @@
+<!-- BANNER PRINCIPAL DEL EVENTO -->
+<section class="portada">
+    <div class="portada__caja">
+        <span class="portada__etiqueta">Edicion Inaugural · Noviembre 2026</span>
+        <h1 class="portada__titulo">| Rally &amp; Concentracion historica Classic Motor</h1>
+        <p class="portada__descripcion">
+            Una jornada dedicada la elegancia mecanica, la precision de las pruebas de regularidad
+            y la conservacion del patrimonio automovilistico clasico
+        </p>
+        <div class="portada__acciones">
+            <a routerLink="/inscripcion" class="portada__boton portada__boton--principal">Inscribir vehiculo</a>
+            <a routerLink="/vehiculos" class="portada__boton portada__boton--secundario">Ver parque cerrado</a>
+        </div>
+    </div>
+</section>
 
-<main class="inicio">
-    <section class="portada">
+<!-- ESTE ES EL BLOQUE PRINCIPAL DE VEHICULOS DESTACADOS -->
+<section class="destacados">
+    <div class="destacados__caja">
+        <header class="destacados__cabecera">
+            <h2 class="destacados__titulo">Vehiculos Destacados</h2>
+            <p class="destacados__subtitulo">Seleccion oficial de automoviles historicos confirmados en la linea de salida</p>
+        </header>
 
-        <div class="portada-texto">
+        <div class="destacado__rejilla">
+            @for (coche of vehiculosService.vehiculosDestacados(); track coche.id) {
+                <app-vehicle-card [vehiculo]="coche">coche</app-vehicle-card>
+            }
+        </div>
 
-            <span class="portada-etiqueta">
-                HISTORIA · ELEGANCIA · AUTOMOVILISMO
-            </span>
+        <div class="destacados__pie">
+            <a routerLink="/vehiculos" class="destacados__enlace">Explorar catalogo completo &rarr;</a>
+        </div>
+    </div>
+</section>
 
-            <h1>
-                La pasión por el motor
-                <span>nunca envejece.</span>
-            </h1>
 
-            <p>
-                Bienvenidos al I Rally & Concentración Histórica
-                Classic Motor. Un encuentro donde los grandes
-                automóviles del pasado vuelven a ser protagonistas.
+<!-- ESTE ES EL BLOQUE DE LOCALIZACION Y PUNTO DE ENCUENTRO -->
+
+<section class="encuentro">
+    <div class="encuentro__caja">
+        <div class="encuetnro__info">
+            <h2 class="encuentro__titulo">Localizacion y Punto de Encuentro</h2>
+            <p class="encuentro__texto">
+                El parque cerrado y las verificaciones tecnicas tendran lugar en el recinto historico
+                antes de dar la salida oficial al primer tramo cronometrado
             </p>
+            <ul class="encuentro__lista">
+                <li class="encuentro__dato">
+                    <strong>Ubicacion:</strong> Paseo del Prado / Plaza de Cibeles, Madrid
+                </li>
+                <li class="encuentro__dato">
+                    <strong>Apertura Parque Cerrado:</strong> 08:30 h
+                </li>
+                <li class="encuentro__dato">
+                    <strong>Salida Primer Participante:</strong> 10:00 h
+                </li>
+            </ul>
 
-            <div class="portada-botones">
-                <a routerLink="/itinerario" class="boton-principal">
-                    DESCUBRIR EL RECORRIDO
-                </a>
-
-                <a routerLink="/vehiculos" class="boton-secundario">
-                    VER VEHÍCULOS
-                </a>
-            </div>
-
-            <div class="portada-detalle">
-                <span></span>
-                UNA EXPERIENCIA PARA LOS AMANTES DEL MOTOR
-            </div>
-
+            <a routerLink="/itinerario" class="encuentro__boton">Consultar programa completo</a>
         </div>
 
-        <div class="portada-foto">
-
-            <img
-                src="/imagenes/coche1-clasico.jpg"
-                alt="Automóvil clásico protagonista de Classic Motor"
-                class="imagen1"
-            >
-
-            <div class="foto-descripcion">
-                <span>CLASSIC MOTOR</span>
-                <p>La historia sobre cuatro ruedas</p>
-            </div>
-
+        <div class="encuentro__mapa--caja">
+            <iframe 
+            class="encuentro__mapa"
+            title="Mapa interactivo del punto de encuentro en Madrid"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6980%2C40.4140%2C-3.6880%2C40.4220&amp;layer=mapnik&amp;marker=40.4189%2C-3.6931" 
+            loading="lazy"
+        ></iframe>
         </div>
-
-    </section>
-</main>
+    </div>
+</section>

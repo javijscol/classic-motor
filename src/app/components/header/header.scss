@@ -1,7 +1,6 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-
 .cabecera {
   position: sticky;
   top: 0;
@@ -134,6 +133,11 @@
   .cabecera {
     padding: $espacio-sm $espacio-md;
   }
+
+  .cabecera__logo {
+    width: 65px;
+    height: auto;
+  }
 }
 
 // TABLET: 768 PX
@@ -144,6 +148,7 @@
 
   .cabecera__logo {
     width: 80px;
+    height: auto;
   }
 
   .cabecera__titulo {
