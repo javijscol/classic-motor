@@ -243,6 +243,7 @@
 
   .destacados__rejilla{
     grid-template-columns: repeat(2, 1fr);
+    gap: $espacio-lg;
   }
 
   .encuentro__caja{
@@ -262,7 +263,8 @@
   }
 
   .destacados__rejilla{
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: $espacio-lg;
   }
 
   .encuentro__mapa-caja{

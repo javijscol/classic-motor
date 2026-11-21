@@ -2,7 +2,7 @@
 <section class="portada">
     <div class="portada__caja">
         <span class="portada__etiqueta">Edicion Inaugural · Noviembre 2026</span>
-        <h1 class="portada__titulo">| Rally &amp; Concentracion historica Classic Motor</h1>
+        <h1 class="portada__titulo">Rally &amp; Concentracion historica Classic Motor</h1>
         <p class="portada__descripcion">
             Una jornada dedicada la elegancia mecanica, la precision de las pruebas de regularidad
             y la conservacion del patrimonio automovilistico clasico
@@ -22,7 +22,7 @@
             <p class="destacados__subtitulo">Seleccion oficial de automoviles historicos confirmados en la linea de salida</p>
         </header>
 
-        <div class="destacado__rejilla">
+        <div class="destacados__rejilla">
             @for (coche of vehiculosService.vehiculosDestacados(); track coche.id) {
                 <app-vehicle-card [vehiculo]="coche">coche</app-vehicle-card>
             }

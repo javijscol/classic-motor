@@ -2,11 +2,11 @@ import { Component, input } from '@angular/core';
 import { Vehiculo } from '../../services/vehiculos';
 
 @Component({
-  imports: [],
-  standalone: true,
   selector: 'app-vehicle-card',
-  styleUrl: './vehicle-card.scss',
+  standalone: true,
+  imports: [],
   templateUrl: './vehicle-card.html',
+  styleUrl: './vehicle-card.scss',
 })
 export class VehicleCard {
   vehiculo= input.required<Vehiculo>();

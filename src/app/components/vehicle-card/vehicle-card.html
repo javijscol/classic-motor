@@ -1,1 +1,34 @@
-<p>vehicle-card works!</p>
+<article class="tarjeta">
+    <div class="tarjeta__foto-caja">
+        <img 
+            [src]="vehiculo().imagen" 
+            [alt]="vehiculo().alt"
+            class="tarjeta__foto"
+        >
+        <span class="tarjeta__etiqueta">{{ vehiculo().categoria }}</span>
+    </div>
+
+    <div class="tarjeta__contenido">
+        <div class="tarjeta__cabecera">
+            <h3 class="tarjeta__titulo">
+                {{vehiculo().marca}} {{vehiculo().modelo}}
+            </h3>
+            <span class="tarjeta__anio">{{vehiculo().anio}}</span>
+        </div>
+        <ul class="tarjeta__datos">
+            <li class="tarjeta__dato">
+                <strong>Año:</strong> {{ vehiculo().anio}}
+            </li>
+            <li class="tarjeta__dato">
+                <strong>Potencia:</strong> {{ vehiculo().potencia}}
+            </li>
+            <li class="tarjeta__dato">
+                <strong>Categoria:</strong> {{ vehiculo().categoria}}
+            </li>
+        </ul>
+
+        <p class="tarjeta__historial">
+            {{ vehiculo().historial }}
+        </p>
+    </div>
+</article>

@@ -1,50 +1,50 @@
 [
     {
         "id": 1,
-        "marca": "Jaguar",
-        "modelo": "E-Type Series 1",
+        "marca": "Gordon-Keeble",
+        "modelo": "GK1",
         "anio": 1964,
         "categoria": "Gran Turismo",
-        "potencia": "265 CV",
-        "imagen": "",
-        "alt": "Jaguar E-Type Series 1 de 1964",
+        "potencia": "300 CV",
+        "imagen": "../imagenes/Gordon-KeebleGK1.jpg",
+        "alt": "Gordon-Keeble GK1 de 1964, coupé británico de diseño italiano",
         "destacado": true,
-        "historial": "Participante habitual en pruebas de regularidad europeas durante los 70. Restauracion integral respetando especificaciones de fábrica."
+        "historial": "El Gordon-Keeble GK1 fue un exclusivo gran turismo británico"
     },
     {
         "id": 2,
-        "marca": "Porsche",
-        "modelo": "911 Carrera RS 2.7",
-        "anio": 1973,
-        "categoria": "Deportivo",
-        "potencia": "210 CV",
-        "imagen": "",
-        "alt": "Porsche 911 Carrera RS 2.7 de 1973",
+        "marca": "Bristol",
+        "modelo": "406",
+        "anio": 1958,
+        "categoria": "Berlina deportiva de lujo",
+        "potencia": "105 CV",
+        "imagen": "../imagenes/Bristol-406.jpg",
+        "alt": "Bristol 406 de 1958, elegante automovil britanico de lujo",
         "destacado": true,
-        "historial": "Homologacion especial de competicion"
+        "historial": "El Bristol 406 de 1958 fue un automovil Britanico fabricado entre 1958 y 1961."
     },
     {
         "id": 3,
-        "marca": "Alfa Romeo",
-        "modelo": "Giulia Sprint GTA",
-        "anio": 1967,
-        "categoria": "Turismo Clásico",
-        "potencia": "115 CV",
-        "imagen": "",
-        "alt": "Alfa Romeo Giulia GTA de 1967",
+        "marca": "Jensen",
+        "modelo": "CV8",
+        "anio": 1962,
+        "categoria": "Gran turismo Deportivo",
+        "potencia": "305 CV",
+        "imagen": "../imagenes/Jensen-CV8.jpg",
+        "alt": "Jensen CV8 de 1962, coupe britanico con motor v8 americano",
         "destacado": true,
-        "historial": "Carroceria aligerada de aluminio."
+        "historial": "El Jensen CV8 aparecio en 1962 como un gran turismo britanico de altas prestaciones"
     },
     {
         "id": 4,
-        "marca": "Aston Martin",
-        "modelo": "DB5",
-        "anio": 1965,
-        "categoria": "Gran Turismo",
-        "potencia": "282 CV",
-        "imagen": "",
-        "alt": "Aston Martin DB5 de 1965",
+        "marca": "Monteverdi",
+        "modelo": "High Speed 375 S",
+        "anio": 1967,
+        "categoria": "Gran Turismo de Lujo",
+        "potencia": "375 CV",
+        "imagen": "../imagenes/Monteverdi-375.jpg",
+        "alt": "Monteverdi High Speed 375 S de 1967, exclusivo gran turismo suizo",
         "destacado": true,
-        "historial": "Un solo propietario durante cuatro decadas."
+        "historial": "El Monteverdi High Speed 375 S fue presentado en 1967 y represento la ambicion de la marca Suiza"
     }
 ]
