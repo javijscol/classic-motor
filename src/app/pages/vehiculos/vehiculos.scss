@@ -1,0 +1,197 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.catalogo-cabecera {
+    background-color: $color-principal;
+    color: $color-fondo;
+    border-bottom: 3px solid $color-acento;
+    padding: $espacio-2xl $espacio-md;
+    text-align: center;
+
+    &__caja {
+        @include contenedor;
+        max-width: 780px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $espacio-sm;
+    }
+
+    &__etiqueta {
+        font-size: $texto-xs;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: $color-acento;
+        font-weight: bold;
+    }
+
+    &__titulo {
+        font-size: $texto-3xl;
+        color: $color-fondo;
+    }
+
+    &__descripcion {
+        font-size: $texto-base;
+        color: $color-superficie;
+        line-height: 1.6;
+    }
+    }
+
+    .catalogo {
+    padding: $espacio-2xl $espacio-md $espacio-3xl;
+
+    &__caja {
+        @include contenedor;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-lg;
+    }
+
+    &__filtros {
+        background-color: $color-superficie;
+        border: 1px solid $color-borde;
+        border-radius: $radio-borde-grande;
+        padding: $espacio-md;
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-md;
+    }
+
+    &__grupo {
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-xs;
+    }
+
+    &__etiqueta {
+        font-size: $texto-xs;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $color-cuero;
+        font-weight: bold;
+    }
+
+    &__botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $espacio-xs;
+    }
+
+    &__boton {
+        padding: 0.45rem $espacio-sm;
+        background-color: $color-fondo;
+        color: $color-principal;
+        border: 1px solid $color-borde;
+        border-radius: $radio-borde;
+        font-size: $texto-sm;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        @include foco-visible;
+
+        &:hover {
+        border-color: $color-principal;
+        }
+
+        &--activo {
+        background-color: $color-principal;
+        color: $color-fondo;
+        border-color: $color-acento;
+        }
+    }
+
+    &__selector {
+        padding: 0.5rem $espacio-sm;
+        background-color: $color-fondo;
+        color: $color-texto;
+        border: 1px solid $color-borde;
+        border-radius: $radio-borde;
+        font-family: inherit;
+        font-size: $texto-sm;
+        min-width: 240px;
+        @include foco-visible;
+
+        &:focus {
+        border-color: $color-principal;
+        }
+    }
+
+    &__estado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: $espacio-sm;
+        padding-bottom: $espacio-xs;
+        border-bottom: 1px solid $color-borde;
+    }
+
+    &__contador {
+        font-size: $texto-sm;
+        color: $color-texto-claro;
+    }
+
+    &__limpiar {
+        background: none;
+        border: none;
+        color: $color-secundario;
+        font-size: $texto-sm;
+        font-weight: bold;
+        text-decoration: underline;
+        cursor: pointer;
+        @include foco-visible;
+
+        &:hover {
+        color: $color-principal;
+        }
+    }
+
+    &__rejilla {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $espacio-lg;
+    }
+
+    &__vacio {
+        background-color: $color-superficie;
+        border: 1px solid $color-borde;
+        border-radius: $radio-borde-grande;
+        padding: $espacio-2xl $espacio-md;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $espacio-md;
+    }
+
+    &__vacio-texto {
+        color: $color-texto-claro;
+        font-size: $texto-base;
+    }
+    }
+
+    // ==========================================
+    // TABLET (768px)
+    // ==========================================
+    @media (min-width: $ancho-tablet) {
+    .catalogo__filtros {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .catalogo__rejilla {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    // ==========================================
+    // ESCRITORIO (1440px)
+    // ==========================================
+    @media (min-width: $ancho-escritorio) {
+    .catalogo__rejilla {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    }

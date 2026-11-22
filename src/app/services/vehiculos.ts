@@ -25,8 +25,22 @@ export class VehiculosService{
     filtroBusqueda = signal<string>('');
     filtroCategoria = signal<string>('Todas');
 
+    totalVehiculos = computed(() => this.listaVehiculos().length);
+
+    categoriasDisponibles = computed(() => {
+    const unicas = new Set(this.listaVehiculos().map((v) => v.categoria));
+    return ['Todas', ...Array.from(unicas)];
+    });
+
+    limpiarFiltros(): void {
+    this.filtroBusqueda.set('');
+    this.filtroCategoria.set('Todas');
+    }
+
     vehiculosDestacados = computed(() =>
-        this.listaVehiculos().filter((v) => v.destacado)
+        this.listaVehiculos()
+            .filter((v) => v.destacado)
+            .slice(0, 4)
     );
 
     vehiculosFiltrados = computed(() => {

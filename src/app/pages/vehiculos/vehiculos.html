@@ -1,1 +1,90 @@
-<p>vehiculos works!</p>
+<!-- CABECERA DEL CATÁLOGO -->
+<section class="catalogo-cabecera">
+    <div class="catalogo-cabecera__caja">
+        <span class="catalogo-cabecera__etiqueta">Inscripciones Confirmadas</span>
+        <h1 class="catalogo-cabecera__titulo">Catálogo de Vehículos Clásicos</h1>
+        <p class="catalogo-cabecera__descripcion">
+        Explora los automóviles históricos participantes en la edición inaugural.
+        </p>
+    </div>
+    </section>
+
+    <!-- BARRA DE FILTROS Y REJILLA -->
+    <section class="catalogo">
+    <div class="catalogo__caja">
+        <div class="catalogo__filtros" role="region" aria-label="Filtros de búsqueda de vehículos">
+        <!-- Filtro por categoría -->
+        <div class="catalogo__grupo">
+            <span class="catalogo__etiqueta">Categoría:</span>
+            <div class="catalogo__botones">
+            @for (cat of vehiculosService.categoriasDisponibles(); track cat) {
+                <button
+                type="button"
+                class="catalogo__boton"
+                [class.catalogo__boton--activo]="vehiculosService.filtroCategoria() === cat"
+                (click)="vehiculosService.filtroCategoria.set(cat)"
+                >
+                {{ cat }}
+                </button>
+            }
+            </div>
+        </div>
+
+        <!-- Buscador por marca, modelo o año -->
+        <div class="catalogo__grupo">
+            <label for="buscador-vehiculos" class="catalogo__etiqueta">Buscar vehículo:</label>
+            <input
+            id="buscador-vehiculos"
+            type="search"
+            class="catalogo__selector"
+            placeholder="Ej: Porsche, Jaguar, 1965..."
+            [value]="vehiculosService.filtroBusqueda()"
+            (input)="actualizarBusqueda($event)"
+            >
+        </div>
+        </div>
+
+        <!-- Barra de estado de resultados -->
+        <div class="catalogo__estado" aria-live="polite">
+        <p class="catalogo__contador">
+            Mostrando <strong>{{ vehiculosService.vehiculosFiltrados().length }}</strong>
+            de {{ vehiculosService.totalVehiculos() }} vehículos
+        </p>
+
+        @if (
+            vehiculosService.filtroCategoria() !== 'Todas' ||
+            vehiculosService.filtroBusqueda() !== ''
+        ) {
+            <button
+            type="button"
+            class="catalogo__limpiar"
+            (click)="vehiculosService.limpiarFiltros()"
+            >
+            Restablecer filtros
+            </button>
+        }
+        </div>
+
+        <!-- Rejilla de vehículos o mensaje vacío -->
+        @if (vehiculosService.vehiculosFiltrados().length > 0) {
+        <div class="catalogo__rejilla">
+            @for (coche of vehiculosService.vehiculosFiltrados(); track coche.id) {
+            <app-vehicle-card [vehiculo]="coche"></app-vehicle-card>
+            }
+        </div>
+        } @else {
+        <div class="catalogo__vacio">
+            <p class="catalogo__vacio-texto">
+            No hay vehículos inscritos que coincidan con la búsqueda actual.
+            </p>
+            <button
+            type="button"
+            class="catalogo__boton catalogo__boton--activo"
+            (click)="vehiculosService.limpiarFiltros()"
+            >
+            Ver todos los vehículos
+            </button>
+        </div>
+        }
+    </div>
+</section>

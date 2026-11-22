@@ -46,5 +46,53 @@
         "alt": "Monteverdi High Speed 375 S de 1967, exclusivo gran turismo suizo",
         "destacado": true,
         "historial": "El Monteverdi High Speed 375 S fue presentado en 1967 y represento la ambicion de la marca Suiza"
+    },
+    {
+        "id": 5,
+        "marca": "Facel Vega",
+        "modelo": "Facellia F2",
+        "anio": 1961,
+        "categoria": "Deportivo descapotable",
+        "potencia": "115 CV",
+        "imagen": "../imagenes/Facel-VegaF2.jpg",
+        "alt": "Facel Vega Facellia F2 de 1961, deportivo francés descapotable",
+        "destacado": true,
+        "historial": "El Facel Vega Facellia F2 fue un intento de la marca francesa de crear un deportivo más pequeño y accesible que sus grandes modelos V8."
+    },
+    {
+        "id": 6,
+        "marca": "Iso",
+        "modelo": "Rivolta IR 300",
+        "anio": 1962,
+        "categoria": "Gran Turismo",
+        "potencia": "300 CV",
+        "imagen": "../imagenes/IsoRivoltaIR.jpg",
+        "alt": "Iso Rivolta IR 300 de 1962, gran turismo italiano con motor V8",
+        "destacado": true,
+        "historial": "El Iso Rivolta IR 300 fue presentado en 1962 como un gran turismo que combinaba diseño italiano e ingeniería estadounidense."
+    },
+    {
+        "id": 7,
+        "marca": "Lancia",
+        "modelo": "Flaminia Touring GT",
+        "anio": 1961,
+        "categoria": "Gran Turismo Coupé",
+        "potencia": "140 CV",
+        "imagen": "../imagenes/Lancia-FlaminiaGT.jpg",
+        "alt": "Lancia Flaminia Touring GT de 1961, elegante coupé italiano",
+        "destacado": true,
+        "historial": "El Lancia Flaminia Touring GT fue uno de los gran turismo italianos más elegantes de su época."
+    },
+    {
+        "id": 8,
+        "marca": "Glas",
+        "modelo": "2600 V8",
+        "anio": 1966,
+        "categoria": "Gran Turismo Coupé",
+        "potencia": "150 CV",
+        "imagen": "../imagenes/Glas2600-v8.jpg",
+        "alt": "Glas 2600 V8 de 1966, exclusivo gran turismo alemán",
+        "destacado": true,
+        "historial": "El Glas 2600 V8 fue un exclusivo automóvil alemán presentado en 1965 y producido durante un periodo muy breve."
     }
 ]
