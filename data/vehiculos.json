@@ -1,0 +1,98 @@
+[
+    {
+        "id": 1,
+        "marca": "Gordon-Keeble",
+        "modelo": "GK1",
+        "anio": 1964,
+        "categoria": "Gran Turismo",
+        "potencia": "300 CV",
+        "imagen": "../imagenes/Gordon-KeebleGK1.jpg",
+        "alt": "Gordon-Keeble GK1 de 1964, coupé británico de diseño italiano",
+        "destacado": true,
+        "historial": "El Gordon-Keeble GK1 fue un exclusivo gran turismo británico"
+    },
+    {
+        "id": 2,
+        "marca": "Bristol",
+        "modelo": "406",
+        "anio": 1958,
+        "categoria": "Berlina deportiva de lujo",
+        "potencia": "105 CV",
+        "imagen": "../imagenes/Bristol-406.jpg",
+        "alt": "Bristol 406 de 1958, elegante automovil britanico de lujo",
+        "destacado": true,
+        "historial": "El Bristol 406 de 1958 fue un automovil Britanico fabricado entre 1958 y 1961."
+    },
+    {
+        "id": 3,
+        "marca": "Jensen",
+        "modelo": "CV8",
+        "anio": 1962,
+        "categoria": "Gran turismo Deportivo",
+        "potencia": "305 CV",
+        "imagen": "../imagenes/Jensen-CV8.jpg",
+        "alt": "Jensen CV8 de 1962, coupe britanico con motor v8 americano",
+        "destacado": true,
+        "historial": "El Jensen CV8 aparecio en 1962 como un gran turismo britanico de altas prestaciones"
+    },
+    {
+        "id": 4,
+        "marca": "Monteverdi",
+        "modelo": "High Speed 375 S",
+        "anio": 1967,
+        "categoria": "Gran Turismo de Lujo",
+        "potencia": "375 CV",
+        "imagen": "../imagenes/Monteverdi-375.jpg",
+        "alt": "Monteverdi High Speed 375 S de 1967, exclusivo gran turismo suizo",
+        "destacado": true,
+        "historial": "El Monteverdi High Speed 375 S fue presentado en 1967 y represento la ambicion de la marca Suiza"
+    },
+    {
+        "id": 5,
+        "marca": "Facel Vega",
+        "modelo": "Facellia F2",
+        "anio": 1961,
+        "categoria": "Deportivo descapotable",
+        "potencia": "115 CV",
+        "imagen": "../imagenes/Facel-VegaF2.jpg",
+        "alt": "Facel Vega Facellia F2 de 1961, deportivo francés descapotable",
+        "destacado": true,
+        "historial": "El Facel Vega Facellia F2 fue un intento de la marca francesa de crear un deportivo más pequeño y accesible que sus grandes modelos V8."
+    },
+    {
+        "id": 6,
+        "marca": "Iso",
+        "modelo": "Rivolta IR 300",
+        "anio": 1962,
+        "categoria": "Gran Turismo",
+        "potencia": "300 CV",
+        "imagen": "../imagenes/IsoRivoltaIR.jpg",
+        "alt": "Iso Rivolta IR 300 de 1962, gran turismo italiano con motor V8",
+        "destacado": true,
+        "historial": "El Iso Rivolta IR 300 fue presentado en 1962 como un gran turismo que combinaba diseño italiano e ingeniería estadounidense."
+    },
+    {
+        "id": 7,
+        "marca": "Lancia",
+        "modelo": "Flaminia Touring GT",
+        "anio": 1961,
+        "categoria": "Gran Turismo Coupé",
+        "potencia": "140 CV",
+        "imagen": "../imagenes/Lancia-FlaminiaGT.jpg",
+        "alt": "Lancia Flaminia Touring GT de 1961, elegante coupé italiano",
+        "destacado": true,
+        "historial": "El Lancia Flaminia Touring GT fue uno de los gran turismo italianos más elegantes de su época."
+    },
+    {
+        "id": 8,
+        "marca": "Glas",
+        "modelo": "2600 V8",
+        "anio": 1966,
+        "categoria": "Gran Turismo Coupé",
+        "potencia": "150 CV",
+        "imagen": "../imagenes/Glas2600-v8.jpg",
+        "alt": "Glas 2600 V8 de 1966, exclusivo gran turismo alemán",
+        "destacado": true,
+        "historial": "El Glas 2600 V8 fue un exclusivo automóvil alemán presentado en 1965 y producido durante un periodo muy breve."
+    }
+]
