@@ -5,6 +5,7 @@
         <h1 class="catalogo-cabecera__titulo">Catálogo de Vehículos Clásicos</h1>
         <p class="catalogo-cabecera__descripcion">
         Explora los automóviles históricos participantes en la edición inaugural.
+        Filtra por categoría de homologación o busca por marca, modelo o año.
         </p>
     </div>
     </section>
@@ -13,9 +14,22 @@
     <section class="catalogo">
     <div class="catalogo__caja">
         <div class="catalogo__filtros" role="region" aria-label="Filtros de búsqueda de vehículos">
-        <!-- Filtro por categoría -->
+        <!-- Buscador minimalista con border-bottom -->
         <div class="catalogo__grupo">
-            <span class="catalogo__etiqueta">Categoría:</span>
+            <label for="buscador-vehiculos" class="catalogo__etiqueta">Buscar vehículo</label>
+            <input
+            id="buscador-vehiculos"
+            type="search"
+            class="catalogo__buscador"
+            placeholder="Escribe marca, modelo o año (Ej: Porsche, Jaguar, 1965...)"
+            [value]="vehiculosService.filtroBusqueda()"
+            (input)="actualizarBusqueda($event)"
+            >
+        </div>
+
+        <!-- Categorías compactas en fila -->
+        <div class="catalogo__grupo">
+            <span class="catalogo__etiqueta">Categoría</span>
             <div class="catalogo__botones">
             @for (cat of vehiculosService.categoriasDisponibles(); track cat) {
                 <button
@@ -28,19 +42,6 @@
                 </button>
             }
             </div>
-        </div>
-
-        <!-- Buscador por marca, modelo o año -->
-        <div class="catalogo__grupo">
-            <label for="buscador-vehiculos" class="catalogo__etiqueta">Buscar vehículo:</label>
-            <input
-            id="buscador-vehiculos"
-            type="search"
-            class="catalogo__selector"
-            placeholder="Ej: Porsche, Jaguar, 1965..."
-            [value]="vehiculosService.filtroBusqueda()"
-            (input)="actualizarBusqueda($event)"
-            >
         </div>
         </div>
 

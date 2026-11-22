@@ -53,7 +53,7 @@
         background-color: $color-superficie;
         border: 1px solid $color-borde;
         border-radius: $radio-borde-grande;
-        padding: $espacio-md;
+        padding: $espacio-md $espacio-lg;
         display: flex;
         flex-direction: column;
         gap: $espacio-md;
@@ -68,9 +68,32 @@
     &__etiqueta {
         font-size: $texto-xs;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 1.5px;
         color: $color-cuero;
         font-weight: bold;
+    }
+
+    &__buscador {
+        width: 100%;
+        padding: 0.45rem 0;
+        background-color: transparent;
+        color: $color-texto;
+        border: none;
+        border-bottom: 2px solid $color-borde;
+        font-family: inherit;
+        font-size: $texto-base;
+        transition: border-color 0.2s ease;
+        @include foco-visible;
+
+        &::placeholder {
+        color: $color-texto-claro;
+        font-size: $texto-sm;
+        }
+
+        &:focus {
+        border-bottom-color: $color-principal;
+        outline: none;
+        }
     }
 
     &__botones {
@@ -80,40 +103,27 @@
     }
 
     &__boton {
-        padding: 0.45rem $espacio-sm;
+        padding: 0.35rem 0.75rem;
         background-color: $color-fondo;
         color: $color-principal;
         border: 1px solid $color-borde;
         border-radius: $radio-borde;
-        font-size: $texto-sm;
+        font-size: $texto-xs;
         font-weight: bold;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         @include foco-visible;
 
         &:hover {
         border-color: $color-principal;
+        background-color: $color-superficie;
         }
 
         &--activo {
         background-color: $color-principal;
         color: $color-fondo;
-        border-color: $color-acento;
-        }
-    }
-
-    &__selector {
-        padding: 0.5rem $espacio-sm;
-        background-color: $color-fondo;
-        color: $color-texto;
-        border: 1px solid $color-borde;
-        border-radius: $radio-borde;
-        font-family: inherit;
-        font-size: $texto-sm;
-        min-width: 240px;
-        @include foco-visible;
-
-        &:focus {
         border-color: $color-principal;
         }
     }
@@ -176,12 +186,6 @@
     // TABLET (768px)
     // ==========================================
     @media (min-width: $ancho-tablet) {
-    .catalogo__filtros {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end;
-    }
-
     .catalogo__rejilla {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -194,4 +198,4 @@
     .catalogo__rejilla {
         grid-template-columns: repeat(4, 1fr);
     }
-    }
+}
