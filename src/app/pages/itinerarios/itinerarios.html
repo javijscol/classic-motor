@@ -1,1 +1,39 @@
-<p>itinerarios works!</p>
+<section class="ruta-cabecera">
+  <div class="ruta-cabecera__caja">
+    <h1 class="ruta-cabecera__titulo">Itinerario y Horarios</h1>
+    <p class="ruta-cabecera__subtitulo">
+      Sábado 21 de noviembre de 2026 · Recorrido de 142 km por la Sierra de Madrid
+    </p>
+  </div>
+</section>
+
+<section class="cronograma">
+  <div class="cronograma__caja">
+    <ol class="cronograma__lista">
+      @for (tramo of tramos; track tramo.hora) {
+        <li
+          class="cronograma__item"
+          [class.cronograma__item--destacado]="tramo.destacado"
+        >
+          <div class="cronograma__cabecera">
+            <span class="cronograma__hora">{{ tramo.hora }}</span>
+            <span class="cronograma__distancia">{{ tramo.distancia }}</span>
+          </div>
+
+          <h2 class="cronograma__evento">{{ tramo.titulo }}</h2>
+          <p class="cronograma__ubicacion">{{ tramo.ubicacion }}</p>
+          <p class="cronograma__detalle">{{ tramo.descripcion }}</p>
+        </li>
+      }
+    </ol>
+
+    <div class="cronograma__pie">
+      <p class="cronograma__nota">
+        ¿Quieres inscribir tu vehículo en el evento?
+      </p>
+      <a routerLink="/inscripcion" class="cronograma__enlace">
+        Formalizar inscripción &rarr;
+      </a>
+    </div>
+  </div>
+</section>

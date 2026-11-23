@@ -1,1 +1,220 @@
-<p>registro works!</p>
+<section class="registro-cabecera">
+  <div class="registro-cabecera__caja">
+    <h1 class="registro-cabecera__titulo">Inscripción de Vehículo Clásico</h1>
+    <p class="registro-cabecera__subtitulo">
+      Registra tu automóvil histórico para participar en la concentración estática y prueba de sonido.
+    </p>
+  </div>
+</section>
+
+<section class="registro">
+  <div class="registro__caja">
+    @if (vehiculoRegistrado(); as coche) {
+      <!-- MENSAJE DE CONFIRMACIÓN -->
+      <div class="registro__exito" role="status" aria-live="polite">
+        <span class="registro__exito-etiqueta">Dorsal Asignado #{{ coche.id }}</span>
+        <h2 class="registro__exito-titulo">
+          ¡Inscripción confirmada para tu {{ coche.marca }} {{ coche.modelo }}!
+        </h2>
+        <p class="registro__exito-texto">
+          Tu vehículo ({{ coche.anio }} · {{ coche.categoria }}) ya forma parte oficial del listado
+          de participantes y puedes verlo publicado en el catálogo.
+        </p>
+
+        <div class="registro__exito-acciones">
+          <a routerLink="/vehiculos" class="registro__boton registro__boton--principal">
+            Ver vehículo en el catálogo
+          </a>
+          <button
+            type="button"
+            class="registro__boton registro__boton--secundario"
+            (click)="registrarOtro()"
+          >
+            Inscribir otro vehículo
+          </button>
+        </div>
+      </div>
+    } @else {
+      <!-- FORMULARIO DE INSCRIPCIÓN -->
+      <form
+        class="registro__formulario"
+        [formGroup]="formulario"
+        (ngSubmit)="enviarInscripcion()"
+        novalidate
+      >
+        <!-- BLOQUE 1: CONDUCTOR -->
+        <fieldset class="registro__bloque">
+          <legend class="registro__leyenda">Datos del Participante</legend>
+
+          <div class="registro__fila">
+            <div class="registro__campo">
+              <label for="propietario" class="registro__etiqueta">Nombre y apellidos *</label>
+              <input
+                id="propietario"
+                type="text"
+                class="registro__input"
+                formControlName="propietario"
+                placeholder="Ej: Carlos Sainz"
+                [attr.aria-invalid]="tieneError('propietario')"
+              >
+              @if (tieneError('propietario')) {
+                <span class="registro__error" role="alert">
+                  Introduce el nombre del propietario (mínimo 3 caracteres).
+                </span>
+              }
+            </div>
+
+            <div class="registro__campo">
+              <label for="email" class="registro__etiqueta">Correo electrónico *</label>
+              <input
+                id="email"
+                type="email"
+                class="registro__input"
+                formControlName="email"
+                placeholder="conductor@ejemplo.es"
+                [attr.aria-invalid]="tieneError('email')"
+              >
+              @if (tieneError('email')) {
+                <span class="registro__error" role="alert">
+                  Introduce un correo electrónico válido.
+                </span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- BLOQUE 2: VEHÍCULO -->
+        <fieldset class="registro__bloque">
+          <legend class="registro__leyenda">Ficha Técnica del Vehículo</legend>
+
+          <div class="registro__fila">
+            <div class="registro__campo">
+              <label for="marca" class="registro__etiqueta">Marca *</label>
+              <input
+                id="marca"
+                type="text"
+                class="registro__input"
+                formControlName="marca"
+                placeholder="Ej: Seat, Renault, BMW..."
+                [attr.aria-invalid]="tieneError('marca')"
+              >
+              @if (tieneError('marca')) {
+                <span class="registro__error" role="alert">La marca es obligatoria.</span>
+              }
+            </div>
+
+            <div class="registro__campo">
+              <label for="modelo" class="registro__etiqueta">Modelo *</label>
+              <input
+                id="modelo"
+                type="text"
+                class="registro__input"
+                formControlName="modelo"
+                placeholder="Ej: 124 Sport 1800"
+                [attr.aria-invalid]="tieneError('modelo')"
+              >
+              @if (tieneError('modelo')) {
+                <span class="registro__error" role="alert">El modelo es obligatorio.</span>
+              }
+            </div>
+          </div>
+
+          <div class="registro__fila registro__fila--triple">
+            <div class="registro__campo">
+              <label for="anio" class="registro__etiqueta">Año (1920 - 1996) *</label>
+              <input
+                id="anio"
+                type="number"
+                class="registro__input"
+                formControlName="anio"
+                min="1920"
+                max="1996"
+                [attr.aria-invalid]="tieneError('anio')"
+              >
+              @if (tieneError('anio')) {
+                <span class="registro__error" role="alert">
+                  Debe estar fabricado entre 1920 y 1996.
+                </span>
+              }
+            </div>
+
+            <div class="registro__campo">
+              <label for="categoria" class="registro__etiqueta">Categoría *</label>
+              <select
+                id="categoria"
+                class="registro__input"
+                formControlName="categoria"
+              >
+                @for (cat of categorias; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="registro__campo">
+              <label for="potencia" class="registro__etiqueta">Potencia *</label>
+              <input
+                id="potencia"
+                type="text"
+                class="registro__input"
+                formControlName="potencia"
+                placeholder="Ej: 118 CV"
+                [attr.aria-invalid]="tieneError('potencia')"
+              >
+              @if (tieneError('potencia')) {
+                <span class="registro__error" role="alert">Indica la potencia del motor.</span>
+              }
+            </div>
+          </div>
+
+          <div class="registro__campo">
+            <label for="imagen" class="registro__etiqueta">Ruta o URL de fotografía</label>
+            <input
+              id="imagen"
+              type="text"
+              class="registro__input"
+              formControlName="imagen"
+              placeholder="imagenes/porsche-911.jpg o https://..."
+            >
+          </div>
+
+          <div class="registro__campo">
+            <label for="historial" class="registro__etiqueta">Historial y estado del vehículo *</label>
+            <textarea
+              id="historial"
+              rows="3"
+              class="registro__textarea"
+              formControlName="historial"
+              placeholder="Describe brevemente su estado de conservación, restauración o detalles mecánicos..."
+              [attr.aria-invalid]="tieneError('historial')"
+            ></textarea>
+            @if (tieneError('historial')) {
+              <span class="registro__error" role="alert">
+                Escribe una breve descripción (mínimo 15 caracteres).
+              </span>
+            }
+          </div>
+        </fieldset>
+
+        <!-- CONDICIONES -->
+        <div class="registro__campo">
+          <label class="registro__check">
+            <input type="checkbox" formControlName="aceptaNormas">
+            <span>
+              Confirmo que el vehículo tiene al menos 30 años de antigüedad, ITV y seguro en vigor. *
+            </span>
+          </label>
+          @if (tieneError('aceptaNormas')) {
+            <span class="registro__error" role="alert">
+              Debes aceptar las condiciones de participación.
+            </span>
+          }
+        </div>
+
+        <button type="submit" class="registro__boton registro__boton--principal">
+          Confirmar inscripción
+        </button>
+      </form>
+    }
+  </div>
+</section>

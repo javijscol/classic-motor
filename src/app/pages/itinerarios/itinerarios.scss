@@ -1,0 +1,159 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.ruta-cabecera {
+  background-color: $color-principal;
+  color: $color-fondo;
+  border-bottom: 3px solid $color-acento;
+  padding: $espacio-xl $espacio-md;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__titulo {
+    font-size: $texto-2xl;
+    color: $color-fondo;
+  }
+
+  &__subtitulo {
+    font-size: $texto-sm;
+    color: $color-acento;
+    font-weight: bold;
+  }
+}
+
+.cronograma {
+  padding: $espacio-xl $espacio-md $espacio-2xl;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-lg;
+  }
+
+  &__lista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+  }
+
+  &__item {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-left: 4px solid $color-principal;
+    border-radius: $radio-borde;
+    padding: $espacio-md;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    &--destacado {
+      border-left-color: $color-secundario;
+      background-color: $color-fondo;
+    }
+  }
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid $color-borde;
+  }
+
+  &__hora {
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    font-weight: bold;
+    color: $color-secundario;
+  }
+
+  &__distancia {
+    font-size: $texto-xs;
+    color: $color-cuero;
+    font-weight: bold;
+  }
+
+  &__evento {
+    font-size: $texto-base;
+    color: $color-principal;
+    margin-top: 0.2rem;
+  }
+
+  &__ubicacion {
+    font-size: $texto-xs;
+    color: $color-texto;
+    font-weight: bold;
+  }
+
+  &__detalle {
+    font-size: $texto-sm;
+    color: $color-texto-claro;
+    line-height: 1.5;
+  }
+
+  &__pie {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    padding-top: $espacio-sm;
+    border-top: 1px solid $color-borde;
+  }
+
+  &__nota {
+    font-weight: bold;
+    font-size: $texto-base;
+    color: $color-texto-claro;
+  }
+
+  &__enlace {
+    align-self: flex-start;
+    color: $color-secundario;
+    font-size: $texto-sm;
+    font-weight: bold;
+    @include foco-visible;
+
+    &:hover {
+      color: $color-principal;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==========================================
+// TABLET (768px)
+// ==========================================
+@media (min-width: $ancho-tablet) {
+  .ruta-cabecera__titulo {
+    font-size: $texto-3xl;
+  }
+
+  .cronograma__lista {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $espacio-md;
+  }
+
+  .cronograma__pie {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+// ==========================================
+// ESCRITORIO (1440px)
+// ==========================================
+@media (min-width: $ancho-escritorio) {
+  .cronograma__lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $espacio-lg;
+  }
+}   
