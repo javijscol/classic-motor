@@ -24,9 +24,8 @@ export const routes: Routes = [
         path: 'inscripcion',
         component: Registro
     },
-    {
-        path: 'guia-estilo',
-        component: GuiaDeEstilos
+    {   path: 'guia-estilo', 
+        component: GuiaDeEstilos 
     },
     {
         path: '**',

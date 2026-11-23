@@ -1,0 +1,346 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.guia-cabecera {
+  background-color: $color-principal;
+  color: $color-fondo;
+  border-bottom: 3px solid $color-acento;
+  padding: $espacio-xl $espacio-md;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__titulo {
+    font-size: $texto-2xl;
+    color: $color-fondo;
+  }
+
+  &__subtitulo {
+    font-size: $texto-sm;
+    color: $color-acento;
+    font-weight: bold;
+  }
+}
+
+.guia {
+  padding: $espacio-xl $espacio-md $espacio-2xl;
+
+  &__caja {
+    @include contenedor;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-2xl;
+  }
+
+  &__seccion {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+  }
+
+  &__seccion-cabecera {
+    border-bottom: 2px solid $color-borde;
+    padding-bottom: $espacio-xs;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__titulo {
+    font-size: $texto-xl;
+    color: $color-principal;
+  }
+
+  &__descripcion {
+    font-size: $texto-sm;
+    color: $color-texto-claro;
+
+    code {
+      background-color: $color-superficie;
+      padding: 0.1rem 0.35rem;
+      border-radius: $radio-borde;
+      color: $color-secundario;
+      font-size: $texto-xs;
+    }
+  }
+
+  &__grid-colores {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+  }
+
+  &__panel {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde-grande;
+    padding: $espacio-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+
+    &--fila {
+      gap: $espacio-lg;
+    }
+  }
+
+  &__grupo-ui {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+  }
+
+  &__subetiqueta {
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $color-cuero;
+    font-weight: bold;
+  }
+
+  &__fila-elementos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $espacio-sm;
+  }
+
+  &__grid-componentes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-lg;
+    align-items: start;
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__label {
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $color-cuero;
+    font-weight: bold;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.55rem $espacio-sm;
+    background-color: $color-fondo;
+    color: $color-texto;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde;
+    font-family: inherit;
+    font-size: $texto-sm;
+    @include foco-visible;
+
+    &--error {
+      border-color: $color-secundario;
+    }
+  }
+
+  &__error {
+    font-size: $texto-xs;
+    color: $color-secundario;
+    font-weight: bold;
+  }
+}
+
+// ==========================================
+// BLOQUE BEM: MUESTRA DE COLOR
+// ==========================================
+.muestra-color {
+  @include tarjeta;
+  display: flex;
+  flex-direction: column;
+
+  &__swatch {
+    height: 88px;
+    padding: $espacio-sm;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid $color-borde;
+    color: $color-texto;
+
+    &--claro {
+      color: $color-fondo;
+    }
+  }
+
+  &__hex {
+    font-family: monospace;
+    font-size: $texto-sm;
+    font-weight: bold;
+  }
+
+  &__info {
+    padding: $espacio-sm $espacio-md;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__nombre {
+    font-size: $texto-base;
+    color: $color-principal;
+  }
+
+  &__token {
+    font-size: $texto-xs;
+    color: $color-secundario;
+    font-weight: bold;
+  }
+
+  &__uso {
+    font-size: $texto-xs;
+    color: $color-texto-claro;
+    line-height: 1.4;
+  }
+}
+
+// ==========================================
+// BLOQUE BEM: MUESTRA TIPOGRÁFICA
+// ==========================================
+.muestra-tipo {
+  padding-bottom: $espacio-sm;
+  border-bottom: 1px solid $color-borde;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__meta {
+    font-size: $texto-xs;
+    color: $color-cuero;
+    font-family: monospace;
+  }
+
+  &__h1 {
+    font-family: $fuente-titulos;
+    font-size: $texto-2xl;
+    font-weight: bold;
+    color: $color-principal;
+  }
+
+  &__h2 {
+    font-family: $fuente-titulos;
+    font-size: $texto-xl;
+    font-weight: bold;
+    color: $color-principal;
+  }
+
+  &__h3 {
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    font-weight: bold;
+    color: $color-texto;
+  }
+
+  &__cuerpo {
+    font-size: $texto-base;
+    color: $color-texto-claro;
+    line-height: 1.6;
+  }
+}
+
+// ==========================================
+// BLOQUES BEM: BOTONES Y BADGES DE MUESTRA
+// ==========================================
+.guia-btn {
+  @include boton-base;
+  cursor: pointer;
+  @include foco-visible;
+
+  &--principal {
+    background-color: $color-principal;
+    color: $color-fondo;
+    border: 1px solid $color-acento;
+
+    &:hover {
+      background-color: $color-secundario;
+    }
+  }
+
+  &--secundario {
+    background-color: $color-fondo;
+    color: $color-principal;
+    border: 1px solid $color-principal;
+
+    &:hover {
+      background-color: $color-superficie;
+    }
+  }
+
+  &--peligro {
+    background-color: transparent;
+    color: $color-secundario;
+    border: 1px solid $color-secundario;
+
+    &:hover {
+      background-color: $color-secundario;
+      color: $color-fondo;
+    }
+  }
+}
+
+.guia-badge {
+  display: inline-block;
+  padding: 0.25rem $espacio-xs;
+  border-radius: $radio-borde;
+  font-size: $texto-xs;
+  font-weight: bold;
+
+  &--categoria {
+    background-color: $color-secundario;
+    color: $color-fondo;
+    border: 1px solid $color-acento;
+  }
+
+  &--dorsal {
+    background-color: $color-principal;
+    color: $color-acento;
+    border: 1px solid $color-acento;
+  }
+
+  &--anio {
+    background-color: $color-fondo;
+    color: $color-cuero;
+    border: 1px solid $color-borde;
+  }
+}
+
+// ==========================================
+// RESPONSIVE: TABLET (768px) Y ESCRITORIO (1440px)
+// ==========================================
+@media (min-width: $ancho-tablet) {
+  .guia-cabecera__titulo {
+    font-size: $texto-3xl;
+  }
+
+  .guia__grid-colores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guia__grid-componentes {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (min-width: $ancho-escritorio) {
+  .guia__grid-colores {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

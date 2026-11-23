@@ -11,13 +11,13 @@ interface MuestraColor {
 }
 
 @Component({
-  selector: 'app-guia-estilo',
+  selector: 'app-guia-de-estilos',
   standalone: true,
   imports: [VehicleCard],
-  templateUrl: './guia-estilo.html',
-  styleUrl: './guia-estilo.scss',
+  templateUrl: './guia-de-estilos.html',
+  styleUrl: './guia-de-estilos.scss',
 })
-export class GuiaEstilo {
+export class GuiaDeEstilos {
   colores: MuestraColor[] = [
     {
       nombre: 'British Racing Green',
