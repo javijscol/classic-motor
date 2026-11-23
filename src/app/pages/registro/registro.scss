@@ -1,0 +1,210 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.registro-cabecera {
+  background-color: $color-principal;
+  color: $color-fondo;
+  border-bottom: 3px solid $color-acento;
+  padding: $espacio-xl $espacio-md;
+
+  &__caja {
+    @include contenedor;
+    max-width: 820px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__titulo {
+    font-size: $texto-2xl;
+    color: $color-fondo;
+  }
+
+  &__subtitulo {
+    font-size: $texto-sm;
+    color: $color-acento;
+    font-weight: bold;
+  }
+}
+
+.registro {
+  padding: $espacio-xl $espacio-md $espacio-2xl;
+
+  &__caja {
+    @include contenedor;
+    max-width: 820px;
+    padding: 0;
+  }
+
+  &__formulario {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-top: 3px solid $color-principal;
+    border-radius: $radio-borde-grande;
+    padding: $espacio-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-lg;
+  }
+
+  &__bloque {
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+  }
+
+  &__leyenda {
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    font-weight: bold;
+    color: $color-principal;
+    padding-bottom: $espacio-xs;
+    border-bottom: 1px solid $color-borde;
+    width: 100%;
+    margin-bottom: $espacio-xs;
+  }
+
+  &__fila {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__etiqueta {
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $color-cuero;
+    font-weight: bold;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.55rem $espacio-sm;
+    background-color: $color-fondo;
+    color: $color-texto;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde;
+    font-family: inherit;
+    font-size: $texto-sm;
+    @include foco-visible;
+
+    &:focus {
+      border-color: $color-principal;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $color-secundario;
+    }
+  }
+
+  &__check {
+    display: flex;
+    align-items: flex-start;
+    gap: $espacio-xs;
+    font-size: $texto-sm;
+    color: $color-texto;
+    cursor: pointer;
+
+    input {
+      margin-top: 0.25rem;
+      accent-color: $color-principal;
+    }
+  }
+
+  &__error {
+    font-size: $texto-xs;
+    color: $color-secundario;
+    font-weight: bold;
+  }
+
+  &__boton {
+    @include boton-base;
+    align-self: flex-start;
+    cursor: pointer;
+    @include foco-visible;
+
+    &--principal {
+      background-color: $color-principal;
+      color: $color-fondo;
+      border: 1px solid $color-acento;
+
+      &:hover {
+        background-color: $color-secundario;
+      }
+    }
+
+    &--secundario {
+      background-color: $color-fondo;
+      color: $color-principal;
+      border: 1px solid $color-principal;
+
+      &:hover {
+        background-color: $color-superficie;
+      }
+    }
+  }
+
+  &__exito {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-top: 4px solid $color-principal;
+    border-radius: $radio-borde-grande;
+    padding: $espacio-xl $espacio-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+  }
+
+  &__exito-etiqueta {
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $color-secundario;
+    font-weight: bold;
+  }
+
+  &__exito-titulo {
+    font-size: $texto-2xl;
+    color: $color-principal;
+  }
+
+  &__exito-texto {
+    font-size: $texto-base;
+    color: $color-texto-claro;
+    line-height: 1.6;
+  }
+
+  &__exito-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-sm;
+    margin-top: $espacio-xs;
+  }
+}
+
+// ==========================================
+// TABLET (768px)
+// ==========================================
+@media (min-width: $ancho-tablet) {
+  .registro-cabecera__titulo {
+    font-size: $texto-3xl;
+  }
+
+  .registro__fila {
+    grid-template-columns: repeat(2, 1fr);
+
+    &--triple {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

@@ -12,6 +12,7 @@ export interface Vehiculo {
   alt: string;
   destacado: boolean;
   historial: string;
+  inscritoPorUsuario?: boolean;
 }
 
 @Injectable({
@@ -63,10 +64,19 @@ export class VehiculosService {
     this.http.get<Vehiculo[]>('data/vehiculos.json').subscribe({
       next: (datosJson) => {
         const guardados = this.obtenerInscritosGuardados();
-        this.listaVehiculos.set([...datosJson, ...guardados]);
+        this.listaVehiculos.set([...guardados, ...datosJson]);
       },
       error: (err) => console.error('Error al cargar vehiculos.json:', err),
     });
+  }
+
+  eliminarVehiculo(id: number): void {
+    this.listaVehiculos.update((lista) => lista.filter((v) => v.id !== id));
+
+    const guardados = this.obtenerInscritosGuardados().filter(
+      (v) => v.id !== id
+    );
+    localStorage.setItem(this.claveStorage, JSON.stringify(guardados));
   }
 
   agregarVehiculo(nuevo: Omit<Vehiculo, 'id'>): Vehiculo {
@@ -77,6 +87,7 @@ export class VehiculosService {
     const vehiculoCreado: Vehiculo = {
       ...nuevo,
       id: siguienteId,
+      inscritoPorUsuario: true,
     };
 
     // Actualizamos el Signal reactivamente (aparece al instante en el catálogo)
@@ -100,7 +111,9 @@ export class VehiculosService {
   private obtenerInscritosGuardados(): Vehiculo[] {
     try {
       const raw = localStorage.getItem(this.claveStorage);
-      return raw ? (JSON.parse(raw) as Vehiculo[]) : [];
+      if (!raw) return [];
+      const lista = JSON.parse(raw) as Vehiculo[];
+      return lista.map((v) => ({ ...v, inscritoPorUsuario: true }));
     } catch {
       return [];
     }

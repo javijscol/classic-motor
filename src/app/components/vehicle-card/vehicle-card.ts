@@ -1,5 +1,5 @@
-import { Component, input } from '@angular/core';
-import { Vehiculo } from '../../services/vehiculos';
+import { Component, inject, input } from '@angular/core';
+import { Vehiculo, VehiculosService } from '../../services/vehiculos';
 
 @Component({
   selector: 'app-vehicle-card',
@@ -9,5 +9,6 @@ import { Vehiculo } from '../../services/vehiculos';
   styleUrl: './vehicle-card.scss',
 })
 export class VehicleCard {
-  vehiculo= input.required<Vehiculo>();
+  vehiculo = input.required<Vehiculo>();
+  vehiculosService = inject(VehiculosService);
 }

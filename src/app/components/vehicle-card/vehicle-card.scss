@@ -1,85 +1,104 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
-.tarjeta{
-    @include tarjeta;
+.tarjeta {
+  @include tarjeta;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $sombra-tarjeta-hover;
+  }
+
+  &__foto-caja {
+    position: relative;
+    height: 210px;
+    background-color: $color-principal;
+    overflow: hidden;
+  }
+
+  &__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__etiqueta {
+    position: absolute;
+    top: $espacio-sm;
+    right: $espacio-sm;
+    padding: 0.25rem $espacio-xs;
+    background-color: $color-secundario;
+    color: $color-fondo;
+    border: 1px solid $color-acento;
+    border-radius: $radio-borde;
+    font-size: $texto-xs;
+    font-weight: bold;
+  }
+
+  &__contenido {
+    padding: $espacio-md;
     display: flex;
     flex-direction: column;
-    height: 500px;
-    transition: transform 0.25s ease box-shadow 0.25s ease;
+    gap: $espacio-sm;
+    flex: 1;
+  }
 
-    &:hover{
-        transform: translateY(-4px);
-        box-shadow: $sombra-tarjeta-hover;
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: $espacio-xs;
+    padding-bottom: $espacio-xs;
+    border-bottom: 1px solid $color-borde;
+  }
+
+  &__titulo {
+    font-size: $texto-lg;
+    color: $color-principal;
+  }
+
+  &__anio {
+    font-weight: bold;
+    font-size: $texto-sm;
+    color: $color-cuero;
+  }
+
+  &__datos {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-xs $espacio-md;
+    font-size: $texto-sm;
+    color: $color-texto;
+  }
+
+  &__historial {
+    font-size: $texto-sm;
+    color: $color-texto-claro;
+    line-height: 1.5;
+  }
+
+  &__eliminar {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.35rem 0.7rem;
+    background-color: transparent;
+    color: $color-secundario;
+    border: 1px solid $color-secundario;
+    border-radius: $radio-borde;
+    font-size: $texto-xs;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    @include foco-visible;
+
+    &:hover {
+      background-color: $color-secundario;
+      color: $color-fondo;
     }
-
-    &__foto-caja{
-        position: relative;
-        height: 210px;
-        background-color: $color-principal;
-        overflow: hidden;
-    }
-
-    &__foto{
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    &__etiqueta{
-        position: absolute;
-        top: $espacio-sm;
-        right: $espacio-sm;
-        padding: 0.25rem $espacio-xs;
-        background-color: $color-secundario;
-        color: $color-fondo;
-        border: 1px solid $color-acento;
-        border-radius: $radio-borde;
-        font-size: $texto-xs;
-        font-weight: bold;
-    }
-
-    &__contenido {
-        padding: $espacio-md;
-        display: flex;
-        flex-direction: column;
-        gap: $espacio-sm;
-        flex: 1;
-    }
-
-    &__cabecera {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: $espacio-xs;
-        padding-bottom: $espacio-xs;
-        border-bottom: 1px solid $color-borde;
-    }
-
-    &__titulo {
-        font-size: $texto-lg;
-        color: $color-principal;
-    }
-
-    &__anio {
-        font-weight: bold;
-        font-size: $texto-sm;
-        color: $color-cuero;
-    }
-
-    &__datos {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: $espacio-xs $espacio-md;
-        font-size: $texto-sm;
-        color: $color-texto;
-    }
-
-    &__historial {
-        font-size: $texto-sm;
-        color: $color-texto-claro;
-        line-height: 1.5;
-    }
-
+  }
 }
