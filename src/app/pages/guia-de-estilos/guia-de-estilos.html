@@ -1,1 +1,160 @@
-<p>guia-de-estilos works!</p>
+<section class="guia-cabecera">
+  <div class="guia-cabecera__caja">
+    <h1 class="guia-cabecera__titulo">Guía de Estilo — Classic Motor</h1>
+    <p class="guia-cabecera__subtitulo">
+      Sistema visual, tokens SCSS, tipografía, componentes UI y arquitectura BEM del proyecto.
+    </p>
+  </div>
+</section>
+
+<div class="guia">
+  <div class="guia__caja">
+
+    <!-- 1. PALETA DE COLORES -->
+    <section class="guia__seccion" aria-labelledby="titulo-colores">
+      <div class="guia__seccion-cabecera">
+        <h2 id="titulo-colores" class="guia__titulo">01. Paleta Cromática</h2>
+        <p class="guia__descripcion">
+          Inspirada en la automoción clásica europea: verde inglés de competición, tapicería de cuero, burdeos y detalles cromados.
+        </p>
+      </div>
+
+      <div class="guia__grid-colores">
+        @for (color of colores; track color.variable) {
+          <article class="muestra-color">
+            <div
+              class="muestra-color__swatch"
+              [style.background-color]="color.hex"
+              [class.muestra-color__swatch--claro]="color.textoClaro"
+            >
+              <span class="muestra-color__hex">{{ color.hex }}</span>
+            </div>
+            <div class="muestra-color__info">
+              <h3 class="muestra-color__nombre">{{ color.nombre }}</h3>
+              <code class="muestra-color__token">{{ color.variable }}</code>
+              <p class="muestra-color__uso">{{ color.uso }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- 2. TIPOGRAFÍA -->
+    <section class="guia__seccion" aria-labelledby="titulo-tipografia">
+      <div class="guia__seccion-cabecera">
+        <h2 id="titulo-tipografia" class="guia__titulo">02. Jerarquía Tipográfica</h2>
+        <p class="guia__descripcion">
+          Contraste editorial entre titulares clásicos y lectura limpia en fichas técnicas y formularios.
+        </p>
+      </div>
+
+      <div class="guia__panel">
+        <div class="muestra-tipo">
+          <span class="muestra-tipo__meta">H1 · $texto-3xl · $fuente-titulos</span>
+          <p class="muestra-tipo__h1">Concentración de Clásicos Sierra de Madrid</p>
+        </div>
+
+        <div class="muestra-tipo">
+          <span class="muestra-tipo__meta">H2 · $texto-2xl · $fuente-titulos</span>
+          <p class="muestra-tipo__h2">Vehículos Destacados de la Edición</p>
+        </div>
+
+        <div class="muestra-tipo">
+          <span class="muestra-tipo__meta">H3 · $texto-lg · $fuente-titulos</span>
+          <p class="muestra-tipo__h3">Porsche 911 Carrera RS 2.7 (1973)</p>
+        </div>
+
+        <div class="muestra-tipo">
+          <span class="muestra-tipo__meta">Párrafo Base · $texto-base · Interlineado 1.6</span>
+          <p class="muestra-tipo__cuerpo">
+            Un encuentro estático pensado para admirar la mecánica histórica en un entorno natural, con verificación técnica, prueba de sonido y entrega de trofeos por categorías.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOTONES Y ETIQUETAS -->
+    <section class="guia__seccion" aria-labelledby="titulo-botones">
+      <div class="guia__seccion-cabecera">
+        <h2 id="titulo-botones" class="guia__titulo">03. Botones e Insignias</h2>
+        <p class="guia__descripcion">
+          Construidos mediante el mixin <code>&#64;include boton-base</code> y estados accesibles de foco visible.
+        </p>
+      </div>
+
+      <div class="guia__panel guia__panel--fila">
+        <div class="guia__grupo-ui">
+          <span class="guia__subetiqueta">Botones</span>
+          <div class="guia__fila-elementos">
+            <button type="button" class="guia-btn guia-btn--principal">Acción Principal</button>
+            <button type="button" class="guia-btn guia-btn--secundario">Acción Secundaria</button>
+            <button type="button" class="guia-btn guia-btn--peligro">Eliminar Registro</button>
+          </div>
+        </div>
+
+        <div class="guia__grupo-ui">
+          <span class="guia__subetiqueta">Etiquetas y Dorsales</span>
+          <div class="guia__fila-elementos">
+            <span class="guia-badge guia-badge--categoria">Gran Turismo</span>
+            <span class="guia-badge guia-badge--dorsal">Dorsal #014</span>
+            <span class="guia-badge guia-badge--anio">1973 · Histórico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FORMULARIOS Y COMPONENTE TARJETA -->
+    <section class="guia__seccion" aria-labelledby="titulo-componentes">
+      <div class="guia__seccion-cabecera">
+        <h2 id="titulo-componentes" class="guia__titulo">04. Controles de Formulario y Tarjeta</h2>
+        <p class="guia__descripcion">
+          Estados de validación reactiva y vista previa del componente <code>&lt;app-vehicle-card&gt;</code>.
+        </p>
+      </div>
+
+      <div class="guia__grid-componentes">
+        <!-- Muestra de inputs -->
+        <div class="guia__panel">
+          <div class="guia__campo">
+            <label for="muestra-normal" class="guia__label">Campo estándar</label>
+            <input
+              id="muestra-normal"
+              type="text"
+              class="guia__input"
+              value="Alfa Romeo Giulia Sprint GT"
+              readonly
+            >
+          </div>
+
+          <div class="guia__campo">
+            <label for="muestra-error" class="guia__label">Campo con validación errónea</label>
+            <input
+              id="muestra-error"
+              type="text"
+              class="guia__input guia__input--error"
+              value="AB"
+              aria-invalid="true"
+              readonly
+            >
+            <span class="guia__error">El modelo debe tener al menos 2 caracteres válidos.</span>
+          </div>
+
+          <div class="guia__campo">
+            <label for="muestra-select" class="guia__label">Selector de categoría</label>
+            <select id="muestra-select" class="guia__input">
+              <option>Gran Turismo</option>
+              <option>Deportivo</option>
+              <option>Berlina Clásica</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Muestra de VehicleCard real -->
+        <div class="guia__tarjeta-demo">
+          <app-vehicle-card [vehiculo]="vehiculoMuestra" />
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
